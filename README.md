@@ -1,8 +1,8 @@
 # [![Astra 3D Studio](.github/astra-3d-studio.jpg)](https://0xcodez.github.io/astra-3d-studio/)
 
-An agent-ready 3D workshop. Brief a scene in one sentence, study light, materials and physics, then build and render it in **Three.js**, **Blender** or **Unreal Engine**. Everything in this repository is made from code: geometry, procedural materials, light, motion and sound. There are no generated images and no downloaded art.
+An agent-ready 3D workshop. Brief a scene in one sentence, study light, materials and physics, then build and render it in **Three.js**, **Blender** or **Unreal Engine**. All five studies build geometry, materials, light, motion and sound in code. They use no generated images or downloaded art.
 
-![Meridian field lens with a brass aperture scale, dark leather grip and blue reflections in the glass](gallery/blender/meridian.jpg)
+[![Astra 3D Studio workflow. Fable 5.2 directs and reviews, GPT-6.3 Astra leads production, and Opus 5.5 supports specialist tasks across Three.js, Blender and Unreal Engine.](.github/studio-workflow.svg)](#architecture)
 
 [Quick start](#quick-start) · [Five studies](#five-studies) · [Architecture](#architecture) · [The 50-Tool Stack](#the-50-tool-stack)
 
@@ -58,6 +58,19 @@ npm run render -- work/tide-dial --out ../tide-dial-proof
 
 ## Architecture
 
+[Open the studio diagram](.github/studio-workflow.svg) · [Walk through a brief](docs/brief.md)
+
+You set the goal and approve the result. The local CLI creates the scene files and review checklist. Choose which agents to involve and share the brief with them.
+
+| Model | Role | Handoff |
+| --- | --- | --- |
+| **Astra 6.3** | Production lead | Builds the scene, directs the camera, lights and animates the shot, then mixes sound and exports the result. |
+| **Fable 5.2** | Direction and review | Turns the brief into a timed shot list. Reviews frames and sends timecoded notes back to Astra. |
+| **Opus 5.5** | Specialist support | Takes on a Blender rig, Unreal sequence or pipeline task and returns the asset or code for integration. |
+
+<details>
+<summary>Repository layout</summary>
+
 ```
 index.html, studio/   landing page
 examples/             four interactive studies (inspection, light, physics, flags)
@@ -69,6 +82,8 @@ docs/                 build notes for every study
 tools/                CLI: doctor, brief, render, checks
 tests/                Node test suite
 ```
+
+</details>
 
 ## The 50-Tool Stack
 
