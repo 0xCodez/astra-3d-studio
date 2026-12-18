@@ -1,4 +1,4 @@
-# Astra 3D Studio
+# [![Astra 3D Studio](.github/astra-3d-studio.jpg)](https://0xcodez.github.io/astra-3d-studio/)
 
 An agent-ready 3D workshop. Brief a scene in one sentence, study light, materials and physics, then build and render it in **Three.js**, **Blender** or **Unreal Engine**. Everything in this repository is made from code: geometry, procedural materials, light, motion and sound. There are no generated images and no downloaded art.
 
