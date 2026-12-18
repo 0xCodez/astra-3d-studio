@@ -1,0 +1,58 @@
+:root {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: #fff4db;
+  background: #172f2c;
+}
+body { margin: 0; }
+canvas { display: block; width: 100vw; height: 100dvh; touch-action: none; }
+main:not([hidden]) {
+  position: fixed;
+  bottom: max(env(safe-area-inset-bottom), clamp(12px, 3vh, 36px));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  gap: 3px;
+  white-space: nowrap;
+  background: rgb(13 36 34 / 94%);
+  border: 1px solid #ffe6ae4a;
+  box-shadow: 0 4px 24px #100a0452;
+  border-radius: 32px;
+}
+button {
+  font: inherit;
+  font-weight: 500;
+  font-size: 14px;
+  color: inherit;
+  background: none;
+  height: 44px;
+  min-width: 44px;
+  border: 0;
+  border-radius: 22px;
+  padding: 0 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:focus-visible { outline: 2px solid #ffe2a4; outline-offset: 2px; }
+button:hover, button[aria-pressed=true] { background: #f5ead21f; }
+#ring { background: #ffdea0; color: #1e2620; padding: 0 16px; font-weight: 600; }
+#ring:hover { background: #ffe8bf; }
+kbd { margin-left: 6px; border: solid 1px #86683f95; border-radius: 5px; padding: 2px 5px; font: 11px "Helvetica Neue", Arial, sans-serif; }
+output { text-align: center; min-width: 126px; color: #f8dca6; font-size: 13px; font-variant-numeric: tabular-nums; }
+svg { display: block; width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#sound[aria-pressed=true] .waves, #sound[aria-pressed=false] .mute { display: none; }
+@media (max-width: 560px), (pointer: coarse) { kbd { display: none; } }
+@media (max-width: 458px) {
+  output { min-width: 75px; font-size: 0; }
+  #angle, #hits { display: block; margin: 0 auto; }
+  output span { font-size: 12px; line-height: 16px; }
+  button { font-size: 13px; padding: 0 8px; }
+  #ring { padding: 0 12px; }
+  #ring span { display: none; }
+  svg { margin: auto; }
+}
+@media (max-width: 357px) { output { display: none; } }
+@media (max-height: 480px) {
+  main:not([hidden]) { bottom: max(env(safe-area-inset-bottom), 5px); transform: translateX(-50%) scale(0.88); transform-origin: bottom; }
+}

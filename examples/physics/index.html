@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#172f2c">
+  <title>Valley Station · Pendulum bell</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas aria-label="Brass station bell. Drag the red cord down, tap the bell or press Space to ring."></canvas>
+  <main hidden>
+    <button id="ring" title="Ring the bell (Space)" aria-keyshortcuts="Space">
+      Pull <span>the </span>cord <kbd>Space</kbd>
+    </button>
+    <output aria-live="off" title="Yoke angle and contact count"><span id="angle">0°</span> · <span id="hits">0 strikes</span></output>
+    <button id="inside" aria-pressed="false" title="Show a cross-section of the bell">Cutaway</button>
+    <button id="sound" aria-label="Mute sound" title="Mute sound" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5Z"/><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg>
+    </button>
+    <button id="reset" aria-label="Reset" title="Reset (R)" aria-keyshortcuts="r">
+      <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+    </button>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

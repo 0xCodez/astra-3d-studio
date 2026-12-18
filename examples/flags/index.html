@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182126">
+  <title>Meridian · Ceremonial flags</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <canvas id="scene" tabindex="0" aria-label="Three suspended processional flags, interactive 3D scene" aria-describedby="instructions">
+      Three embroidered standards hang from turned brass rods in a columned gallery.
+    </canvas>
+    <p class="sr-only" id="instructions">Drag or use the arrow keys to orbit. Pinch, scroll or press plus and minus to zoom. D cycles the lenses, Home resets, and Space holds the wind.</p>
+    <header hidden>
+      <div class="wordmark"><h1>Meridian</h1><span>Ceremonial flags</span></div>
+      <nav aria-label="Camera">
+        <button id="reset" aria-label="Reset camera" title="Reset camera (Home)" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8.4 8.4 0 1 1-.2 5M4 3v6h6"/></svg>
+        </button>
+        <div class="group lens">
+          <button data-view="full" title="See the full display" aria-pressed="true">Full</button>
+          <button data-view="detail" title="Inspect the embroidered crest" aria-pressed="false">Detail</button>
+          <button data-view="loops" title="Inspect the six suspended loops" aria-pressed="false">Loops</button>
+        </div>
+      </nav>
+    </header>
+    <section hidden class="controls" aria-label="Textile controls">
+      <button id="play" title="Pause (Space)" aria-label="Pause motion">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="pause" d="M8 5v14m8-14v14"/>
+          <path class="start" d="M7 5v14l12-7z"/>
+        </svg>
+      </button>
+      <div class="wind">
+        <label for="wind">Wind</label>
+        <output for="wind">62%</output>
+        <input id="wind" aria-label="Wind strength" type="range" min="0" max="100" step="1" value="62">
+      </div>
+      <div class="group dyes" role="group" aria-label="Centre flag">
+        <button data-house="compass" aria-label="Compass" title="Compass" aria-pressed="false"><span></span></button>
+        <button data-house="sun" aria-label="Sun" title="Sun" aria-pressed="true"><span></span></button>
+        <button data-house="wings" aria-label="Wings" title="Wings" aria-pressed="false"><span></span></button>
+        <button data-house="bridge" aria-label="Bridge" title="Bridge" aria-pressed="false"><span></span></button>
+      </div>
+      <div class="group passes" role="group" aria-label="Render pass">
+        <button data-pass="final" aria-pressed="true">Final</button>
+        <button data-pass="clay" aria-pressed="false">Clay</button>
+        <button data-pass="wire" aria-pressed="false">Wire</button>
+      </div>
+    </section>
+    <p id="error" role="status" hidden>Enable WebGL 2 and hardware acceleration to view these flags.</p>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

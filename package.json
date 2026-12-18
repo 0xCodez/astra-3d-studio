@@ -1,0 +1,29 @@
+{
+  "name": "astra-3d-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "An agent-ready 3D workshop. Brief a scene, study light and physics, render in Three.js, Blender or Unreal Engine.",
+  "type": "module",
+  "engines": {
+    "node": "^22.12.0 || >=24"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "studio": "node tools/studio.mjs",
+    "doctor": "node tools/studio.mjs doctor",
+    "brief": "node tools/studio.mjs brief",
+    "render": "node tools/capture.mjs",
+    "test": "node --test tests/*.test.mjs examples/physics/physics.test.mjs",
+    "check": "node tools/check.mjs",
+    "test:browser": "node tools/smoke.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "vite": "8.4.3"
+  }
+}

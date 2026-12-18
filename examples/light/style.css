@@ -1,0 +1,154 @@
+:root {
+  color-scheme: dark;
+  font: 500 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --paper: #f8f4ec;
+  --muted: #bcbeba;
+  --accent: #ffdb99;
+  --inset: clamp(20px, 3.3vw, 60px);
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--paper); background: #111a1b }
+main, canvas { width: 100%; height: 100%; position: fixed; inset: 0; overflow: hidden }
+canvas { display: block; touch-action: none; cursor: grab; outline-offset: -5px }
+canvas:active { cursor: grabbing }
+canvas:focus:not(:focus-visible) { outline: none }
+[hidden], .clean header, .clean .controls { display: none !important }
+.sr-only { position: absolute; clip-path: inset(100%); width: 1px; height: 1px; overflow: hidden }
+header, nav, .wordmark, .controls, .segment, button {
+  display: flex;
+  align-items: center;
+}
+header {
+  position: absolute;
+  top: max(env(safe-area-inset-top), var(--inset));
+  left: max(env(safe-area-inset-left), var(--inset));
+  right: max(env(safe-area-inset-right), var(--inset));
+  justify-content: space-between;
+  pointer-events: none;
+}
+nav { gap: 8px; pointer-events: auto }
+.wordmark { gap: 16px; text-shadow: 0 2px 16px #0002 }
+h1 { font: 400 clamp(30px, 2.7vw, 49px)/1 Georgia, "Times New Roman", serif; letter-spacing: -.052em; margin: 0 }
+.wordmark span { padding-left: 16px; border-left: 1px solid currentColor; font-size: 10px; text-transform: uppercase; letter-spacing: .16em; opacity: .76 }
+.ink .wordmark { color: #101819; text-shadow: 0 1px 14px #fff3 }
+button {
+  padding: 0 13px;
+  height: 38px;
+  border: none;
+  border-radius: 9px;
+  justify-content: center;
+  gap: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+button, label { user-select: none; -webkit-user-select: none; transition: background .22s, color .22s, opacity .22s }
+button:disabled, label:has(:disabled) { cursor: default; opacity: .4 }
+button[aria-pressed="true"] { color: var(--paper); background: #ffffff1c }
+button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent) }
+svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.65 }
+.ghost, .controls {
+  border: 1px solid #f7eed324;
+  background: #131514da;
+  -webkit-backdrop-filter: blur(21px);
+  backdrop-filter: blur(21px);
+}
+.ghost { height: 41px; min-width: 41px; color: var(--paper); border-radius: 24px; padding: 0 16px }
+#reset { padding: 0 }
+.ghost[aria-pressed="true"] { background: #131514da }
+.controls {
+  position: absolute;
+  bottom: max(env(safe-area-inset-bottom), clamp(18px, 3.8vh, 46px));
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 20px;
+  padding: 11px;
+  gap: 15px;
+  box-shadow: 0 10px 32px #0003, inset 0 1px 1px #ffffff04;
+}
+#power {
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: var(--paper);
+  background: #ffffff12;
+}
+#power svg { width: 21px; height: 21px; stroke-width: 1.9 }
+#power[aria-pressed="true"] { color: #261e15; background: var(--accent); box-shadow: 0 1px 21px #f3b85c24 }
+.segment { gap: 1px }
+label {
+  width: 220px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 2px 22px 0;
+  border-inline: 1px solid #ffffff20;
+  font-size: 12px;
+  cursor: pointer;
+}
+output { font-variant-numeric: tabular-nums; color: var(--accent) }
+input {
+  grid-column: 1 / -1;
+  appearance: none;
+  cursor: inherit;
+  height: 22px;
+  background: transparent;
+  margin: 1px 0 0;
+}
+input::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--accent) var(--progress), #ffffff38 var(--progress)) }
+input::-moz-range-track { height: 2px; background: linear-gradient(to right, var(--accent) var(--progress), #ffffff38 var(--progress)) }
+input::-webkit-slider-thumb { appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); margin-top: -5px }
+input::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--paper) }
+#error { position: relative; max-width: 28em; margin: 18vh auto; padding: 2em; line-height: 1.6 }
+@media (hover: hover) {
+  button:enabled:hover { color: white; background-color: #ffffff20 }
+  .ghost:enabled:hover { background: #282927ee }
+  #power:enabled:hover { box-shadow: 0 0 0 3px #ffffff44 }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .controls {
+    width: min(94vw, 390px);
+    display: grid;
+    grid-template-columns: 42px auto 1fr;
+    gap: 9px;
+    padding: 11px;
+  }
+  button { height: 42px; padding: 0 8px }
+  #room { border-right: 1px solid #ffffff24; padding-right: 7px }
+  #room svg { width: 14px; height: 14px }
+  #room button { gap: 4px }
+  label { width: 100%; grid-column: 1 / -1; grid-row: 2; padding: 4px 8px 0; border: 0 }
+  #pass button { flex: 1 }
+  .wordmark { gap: 8px; align-items: flex-start; flex-direction: column }
+  .wordmark span { padding: 0; border: 0; font-size: 9px }
+}
+@media (max-width: 399px) and (orientation: portrait) {
+  #room svg { display: none }
+  .controls { gap: clamp(3px, 1.8vw, 8px) }
+  button { padding-inline: clamp(5px, 1.94vw, 8px) }
+}
+@media (max-width: 349px) and (orientation: portrait) {
+  :root { font-size: 12px }
+  .controls { gap: 3px; padding: 8px }
+}
+@media (max-height: 520px) and (orientation: landscape), (max-width: 760px) and (orientation: landscape) {
+  :root { --inset: 12px; font-size: 12px }
+  .controls { padding: 6px; gap: 7px; bottom: max(8px, env(safe-area-inset-bottom)); border-radius: 15px }
+  .wordmark span, #room svg { display: none }
+  button { padding: 0 8px; height: 34px }
+  #power, .ghost { height: 36px; min-width: 36px }
+  #power { width: 36px }
+  label { padding-inline: 11px; width: 170px; font-size: 11px }
+  input { height: 19px }
+}
+@media (max-width: 540px) and (orientation: landscape) {
+  .controls { width: calc(100vw - 12px); gap: 3px; justify-content: space-between }
+  button { padding: 0 5px }
+  label { padding-inline: 7px; width: 23vw; min-width: 56px }
+  label span { display: none }
+  label output { grid-column: 1 / -1; text-align: center }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }

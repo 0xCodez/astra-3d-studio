@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Astra 3D Studio · A workshop for coding agents</title>
+  <meta name="description" content="Explore five interactive 3D studies, inspect their materials and give your coding agent a short scene brief. Three.js, Blender and Unreal Engine.">
+  <link rel="icon" href="./studio/mark.svg">
+  <link rel="stylesheet" href="./studio/style.css">
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+    <symbol id="next" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="plus" viewBox="0 0 20 20"><path d="M3 10h14M10 3v14"/></symbol>
+    <symbol id="copy" viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M13 4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="cube" viewBox="0 0 20 20"><path d="m10 1 8 4.5v9L10 19l-8-4.5v-9Zm0 18v-9l8-4.5M2 5.5l8 4.5"/></symbol>
+  </svg>
+  <header class="mast wrap">
+    <a href="./" class="brand"><img src="./studio/mark.svg" width="34" height="34" alt="">Astra 3D Studio</a>
+    <nav aria-label="Studio"><a href="#studies">Studies</a><a href="#field">Field notes</a>
+      <a href="https://github.com/0xCodez/astra-3d-studio">GitHub <svg><use href="#out"/></svg></a>
+    </nav>
+    <button class="primary open-brief"><svg><use href="#plus"/></svg>New brief</button>
+  </header>
+  <main>
+    <section class="wrap showcase" id="studies" aria-label="Interactive studies">
+      <div class="stage">
+        <div class="description">
+          <p class="eyebrow"><span class="token" id="number">01</span> <span id="discipline">Optics &amp; materials</span></p>
+          <h1 id="name">Meridian<br>No. 7</h1>
+          <p id="caption">Follow the engraving around a brass field lens. Pick a surface to see how leather, glass and metal catch the same light.</p>
+          <div class="actions">
+            <a class="primary" id="launch" href="./examples/inspection/?model=lens"><svg><use href="#cube"/></svg>Open in 3D</a>
+            <a class="underline" id="guide" href="https://github.com/0xCodez/astra-3d-studio/blob/main/docs/blender.md">Build notes <svg><use href="#out"/></svg></a>
+          </div>
+          <p id="spec">Blender Cycles · 73 meshes · 16 materials</p>
+        </div>
+        <div class="art">
+          <img id="render" src="./gallery/blender/meridian.jpg" width="1800" height="1200" fetchpriority="high" alt="Brass field lens with a graduated aperture ring resting on walnut">
+          <div class="passes" role="group" aria-label="Render pass">
+            <button data-mode="0" aria-pressed="true">Final</button><button data-mode="1" aria-pressed="false">Clay</button><button data-mode="2" aria-pressed="false">Wireframe</button>
+          </div>
+          <button id="zoom" aria-label="Enlarge render" title="Enlarge render"><svg viewBox="0 0 20 20"><path d="M2 8V2h6M12 2h6v6M18 12v6h-6M8 18H2v-6"/></svg></button>
+          <span class="sr" role="status" id="announcement"></span>
+        </div>
+      </div>
+      <div class="chooser">
+        <div class="objects" role="group" aria-label="Choose a study">
+          <button data-study="0" aria-pressed="true"><img src="./gallery/blender/meridian.jpg" alt=""><span><small>01</small>Field lens</span></button>
+          <button data-study="1" aria-pressed="false"><img src="./gallery/light/hero.jpg" alt=""><span><small>02</small>Opal lamp</span></button>
+          <button data-study="2" aria-pressed="false"><img src="./gallery/physics/hero.jpg" alt=""><span><small>03</small>Station bell</span></button>
+          <button data-study="3" aria-pressed="false"><img src="./gallery/flags/hero.jpg" alt=""><span><small>04</small>Silk standards</span></button>
+          <button data-study="4" aria-pressed="false"><img src="./gallery/unreal/final.jpg" alt=""><span><small>05</small>Brass gallery</span></button>
+        </div>
+        <div class="arrows">
+          <button id="prev" aria-label="Previous study"><svg><use href="#next"/></svg></button>
+          <button id="forward" aria-label="Next study"><svg><use href="#next"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="handoff" class="wrap handoff">
+      <div><p class="eyebrow">Working with an agent</p>
+        <h2>Start with one sentence.</h2>
+        <p>Give Codex, T3 Code or a coding agent in ChatGPT your idea. The studio supplies a scene template, roles for parallel work and checks for scale, light and motion.</p>
+        <button class="primary open-brief">Write a brief <svg><use href="#next"/></svg></button>
+        <a class="underline" href="https://github.com/0xCodez/astra-3d-studio/blob/main/START_HERE.md">Setup guide <svg><use href="#out"/></svg></a>
+      </div>
+      <figure class="terminal">
+        <div><span>brief.md</span><button class="copy-example" aria-label="Copy this example"><svg><use href="#copy"/></svg>Copy</button></div>
+        <blockquote>Build a tide clock for a harbour café. Give it a salt-worn rim and a winding key that works.</blockquote>
+        <figcaption>Three.js &nbsp; / &nbsp; Desktop + touch &nbsp; / &nbsp; Three passes</figcaption>
+      </figure>
+    </section>
+    <section id="field">
+      <div class="wrap">
+        <p class="eyebrow">Field notes &nbsp; / &nbsp; Highwater</p>
+        <div class="field-heading">
+          <h2>Inside a working game.</h2>
+          <a class="underline" href="https://highwater-jade.vercel.app/">Play Highwater <svg><use href="#out"/></svg></a>
+        </div>
+        <div class="notes">
+          <a href="https://github.com/0xCodez/astra-3d-studio/blob/main/docs/highwater.md" class="note">
+            <img loading="lazy" src="./gallery/highwater/clock.jpg" alt="Meridian clock suspended above the Forum" width="1600" height="1200">
+            <h3>The Forum clock <svg><use href="#out"/></svg></h3><p>Build two readable faces on one moving axle.</p>
+          </a>
+          <a href="https://github.com/0xCodez/astra-3d-studio/blob/main/docs/highwater.md" class="note">
+            <img loading="lazy" src="./gallery/highwater/bridle.jpg" alt="Mallow in a stitched leather bridle" width="1600" height="1200">
+            <h3>Mallow’s bridle <svg><use href="#out"/></svg></h3><p>Keep stitches and buckles attached as the head turns.</p>
+          </a>
+          <a href="https://github.com/0xCodez/astra-3d-studio/blob/main/docs/highwater.md" class="note">
+            <img loading="lazy" src="./gallery/highwater/launch.jpg" alt="The Tern mail launch moving under the viaduct" width="1600" height="1200">
+            <h3>At the helm <svg><use href="#out"/></svg></h3><p>Connect the instrument needle, speed and wake.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="./"><img src="./studio/mark.svg" width="26" height="26" alt="">Astra 3D Studio</a>
+    <a href="https://github.com/0xCodez/astra-3d-studio">Source on GitHub <svg><use href="#out"/></svg></a>
+  </footer>
+  <dialog id="viewer" aria-label="Full render">
+    <img id="large" alt=""><button class="close" aria-label="Close image"><svg><use href="#plus"/></svg></button>
+  </dialog>
+  <dialog id="brief" aria-labelledby="brief-title">
+    <button class="close" aria-label="Close brief"><svg><use href="#plus"/></svg></button>
+    <p class="eyebrow">Astra 3D Studio</p><h2 id="brief-title">Your scene brief.</h2>
+    <form>
+      <label for="idea">What should the viewer notice or do?</label>
+      <textarea id="idea" required maxlength="1600" rows="3"></textarea>
+      <label for="engine">Build in</label>
+      <select id="engine"><option>Three.js</option><option>Blender</option><option>Unreal Engine</option></select>
+      <details><summary>See the full instruction</summary><textarea readonly id="instruction" rows="7" aria-label="Full instruction"></textarea></details>
+      <button class="primary" type="submit"><svg><use href="#copy"/></svg>Copy brief</button>
+      <p id="hint" role="status">Paste it into a coding agent with repository access. This page sends nothing.</p>
+    </form>
+  </dialog>
+  <script type="module" src="./studio/main.js"></script>
+</body>
+</html>
