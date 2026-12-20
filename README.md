@@ -58,7 +58,7 @@ npm run render -- work/tide-dial --out ../tide-dial-proof
 
 ## Architecture
 
-[Open the studio diagram](.github/studio-workflow.svg) · [Walk through a brief](docs/brief.md)
+[Open the interactive architecture map](https://0xcodez.github.io/astra-3d-studio/map/) · [Open the studio diagram](.github/studio-workflow.svg) · [Walk through a brief](docs/brief.md)
 
 You set the goal and approve the result. The local CLI creates the scene files and review checklist. Choose which agents to involve and share the brief with them.
 
