@@ -10,6 +10,8 @@ npm run render -- examples/physics --out ../bell --time 0.595 --view cutaway
 npm run render -- examples/flags --out ../sun --time 3.25 --width 1920 --height 1080
 npm run render -- examples/inspection --out ../lens
 npm run render -- examples/inspection --model hall --out ../gallery-proof
+npm run render -- examples/inspection --model atlas --out ../atlas-proof
+npm run render -- examples/inspection --model skiff --view detail --out ../skiff-detail
 ```
 
 For a [scene created from a brief](brief.md), use its exact folder. The first capture shows the calibration model until you replace it.
@@ -32,7 +34,7 @@ Default output is 1280 × 720 at device scale 1. `--width` and `--height` take w
 | `examples/flags` | full, detail, loops | 2,400,000 |
 | `examples/inspection` | full, detail | 3,200,000 |
 
-- `--view` defaults to `full`. Only the [GLB inspector](inspection.md) accepts `--model lens` or `--model hall`. Both are Three.js previews.
+- `--view` defaults to `full`. Only the [GLB inspector](inspection.md) accepts `--model`. Choose `lens`, `hall`, `atlas` or `skiff`. Each capture uses the Three.js inspection rig. For the original lighting and water, open the [film studies](../studio/atlas/README.md).
 - `--time` is a nonnegative decimal in seconds, with a default of zero. Loops retain their own periods. Bell replay accepts up to 60 seconds and snaps to the nearest 1/480 second.
 - `--out` requires an unused local directory name under an existing parent. Quoted spaces and a leading `../` work. Existing files, directories, symbolic links and mixed traversal such as `folder/../new` are rejected. After a partial filesystem write, inspect the output and choose a new name.
 

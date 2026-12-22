@@ -19,7 +19,7 @@ import { inspect } from '../templates/scene/qa.js';
 
 const source = fileURLToPath(new URL('../', import.meta.url));
 const files = [
-  'BRIEF.md', 'QA.md', 'geometry.js', 'index.html', 'lighting.js', 'main.js',
+  'BRIEF.md', 'CREDITS.md', 'DECISIONS.md', 'PROMPTS.md', 'QA.md', 'REFERENCES.md', 'geometry.js', 'index.html', 'lighting.js', 'main.js',
   'materials.js', 'motion.js', 'qa.js', 'stage.js', 'style.css',
 ];
 
@@ -31,6 +31,10 @@ function fixture(t, omit) {
   mkdirSync(template, { recursive: true });
   for (const name of files) {
     if (name !== omit) copyFileSync(join(source, 'templates', 'scene', name), join(template, name));
+  }
+  mkdirSync(join(root, 'studio', 'atlas'), { recursive: true });
+  for (const file of ['studio/library.js', 'studio/atlas/index.json']) {
+    copyFileSync(join(source, file), join(root, file));
   }
   mkdirSync(join(root, 'tools'));
   for (const name of ['studio.mjs', 'brief-project.mjs', 'brief-doctor.mjs']) {
@@ -45,10 +49,24 @@ function invoke(root, args, env = process.env) {
   });
 }
 
+test('a new brief links to the matched evidence and keeps user placeholders literal', t => {
+  const root = fixture(t);
+  const idea = 'A skiff, paddle stroke and wake. Preserve __STUDIES__.';
+  const result = invoke(root, ['brief', idea, '--slug', 'waterline']);
+  assert.equal(result.status, 0, result.stderr);
+  const text = readFileSync(join(root, 'work', 'waterline', 'BRIEF.md'), 'utf8');
+  assert(text.includes('    ' + idea));
+  assert(text.includes('../../studio/atlas/README.md#skiff'));
+  assert(text.includes('../../studio/atlas/README.md#stroke'));
+  assert(text.includes('../../studio/atlas/frames/'));
+  assert.equal(text.split('__STUDIES__').length, 2);
+});
+
 test('automatic names normalize accents, Cyrillic, separators and long input', () => {
   assert.equal(deriveSlug('  Café   Étude / 02 '), 'cafe-etude-02');
-  assert.equal(deriveSlug('Шёлк и медь'), 'shyolk-i-med');
-  assert.equal(deriveSlug('Час і скло'), 'chas-i-sklo');
+  // Uppercase SHA, IO, soft sign and Ukrainian letters use distinct transliterations.
+  const letters = String.fromCodePoint(0x0428, 0x0451, 0x043B, 0x044C, 32, 0x0491, 0x0454, 0x0456, 0x0457);
+  assert.equal(deriveSlug(letters), 'shyol-gyeiyi');
   assert.match(deriveSlug('a-'.repeat(100)), /^a(?:-a){23}$/);
 });
 

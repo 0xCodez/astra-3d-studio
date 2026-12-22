@@ -28,7 +28,7 @@ test('a source copy without Git or dependencies passes from another working dire
   });
   const pass = run();
   assert.equal(pass.status, 0, pass.stderr);
-  assert.match(pass.stdout, /PASS .*31 gallery images, 4 examples and 2 GLBs/);
+  assert.match(pass.stdout, /PASS .*31 gallery images, 4 examples and 4 GLBs/);
   writeFileSync(join(root, 'gallery', 'flags', 'hero.jpg'), 'bad');
   writeFileSync(join(root, 'templates', 'scene', 'BRIEF.md'), 'missing placeholder');
   const fail = run();

@@ -16,7 +16,7 @@ Size     --width 1280 --height 720
 Time     --time 0   (seconds)
 Camera   --view full or --view detail on the examples
          light also supports foot, physics cutaway, flags loops
-Model    --model lens or --model hall on examples/inspection
+Model    --model lens, hall, atlas or skiff on examples/inspection
 
 Choose a new destination under an existing directory. Example
 npm run render -- examples/light --view detail --out "../Lamp detail"`;

@@ -14,6 +14,8 @@ export const gallery = Object.entries(studies).flatMap(([folder, frames]) =>
   frames.split(' ').map(name => 'gallery/' + folder + '/' + name + '.jpg'));
 
 export const models = {
+  'studio/atlas/models/atlas.glb': { instances: 91, materials: 28, triangles: 268260 },
+  'studio/atlas/models/skiff.glb': { instances: 4, materials: 4, triangles: 99806 },
   'examples/inspection/meridian.glb': { instances: 73, materials: 16, triangles: 219444 },
   'examples/inspection/gallery.glb': { instances: 124, materials: 6, triangles: 16608 },
 };

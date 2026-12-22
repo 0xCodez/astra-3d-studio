@@ -9,6 +9,7 @@ const output = fileURLToPath(new URL('../dist/', import.meta.url));
 const media = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.css': 'text/css', '.glb': 'model/gltf-binary', '.json': 'application/json',
+  '.mp4': 'video/mp4', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8',
   '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp',
 };
 

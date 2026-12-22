@@ -1,3 +1,4 @@
+import { selectChapters } from '../studio/library.js';
 import { createHash } from 'node:crypto';
 import { lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -6,16 +7,20 @@ import { join, resolve } from 'node:path';
 // out of new scenes. BRIEF.md is the completion marker and is always written last.
 const FILES = [
   'index.html', 'style.css', 'main.js', 'stage.js', 'geometry.js', 'materials.js',
-  'lighting.js', 'motion.js', 'qa.js', 'QA.md', 'BRIEF.md',
+  'lighting.js', 'motion.js', 'qa.js', 'QA.md', 'CREDITS.md', 'DECISIONS.md', 'PROMPTS.md', 'REFERENCES.md', 'BRIEF.md',
 ];
 const MAX_SLUG = 48;
 const RESERVED = /^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])$/;
+// Keep Unicode titles usable as folder names. The table follows the contiguous
+// Cyrillic lowercase block U+0430–044F, with additional letters below.
+const syllables = [
+  'a', 'b', 'v', 'g', 'd', 'e', 'zh', 'z', 'i', 'y', 'k', 'l', 'm', 'n', 'o', 'p',
+  'r', 's', 't', 'u', 'f', 'kh', 'ts', 'ch', 'sh', 'shch', '', 'y', '', 'e', 'yu', 'ya',
+];
 const LATIN = {
-  а: 'a', б: 'b', в: 'v', г: 'g', ґ: 'g', д: 'd', е: 'e', ё: 'yo', є: 'ye',
-  ж: 'zh', з: 'z', и: 'i', і: 'i', ї: 'yi', й: 'y', к: 'k', л: 'l', м: 'm',
-  н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh',
-  ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu',
-  я: 'ya', ß: 'ss', ø: 'o', ł: 'l', æ: 'ae', œ: 'oe',
+  ...Object.fromEntries(syllables.map((v, i) => [String.fromCodePoint(0x0430 + i), v])),
+  '\u0451': 'yo', '\u0454': 'ye', '\u0456': 'i', '\u0457': 'yi', '\u0491': 'g',
+  ß: 'ss', ø: 'o', ł: 'l', æ: 'ae', œ: 'oe',
 };
 
 export function deriveSlug(idea) {
@@ -77,10 +82,18 @@ function readTemplates(root, { idea, slug }) {
     }
     let text = readFileSync(path, 'utf8');
     if (name === 'BRIEF.md') {
-      if (!text.includes('__IDEA__')) throw new BriefError('The brief template needs an __IDEA__ placeholder.');
+      for (const marker of ['__IDEA__', '__STUDIES__']) {
+        if (!text.includes(marker)) throw new BriefError('The brief template needs a ' + marker + ' placeholder.');
+      }
       // Indented Markdown keeps even fences and HTML in the request inert.
       // A callback preserves dollar signs and avoids recursive substitutions.
+      const studies = selectChapters(idea).map(chapter =>
+        `- [${chapter.title}](../../studio/atlas/README.md#${chapter.id})\n` +
+        `  - Inspect [the frame](../../studio/atlas/${chapter.assets[0]}). ${chapter.observe}\n` +
+        `  - Test the result. ${chapter.reject}`
+      ).join('\n') || 'No close match in the local atlas. Find a real example of the most important mechanism and its contact point.';
       text = text.replaceAll('__SLUG__', slug)
+        .replace('__STUDIES__', () => studies)
         .replace('__IDEA__', () => idea.split('\n').map(line => '    ' + line).join('\n'));
     }
     return [name, text];

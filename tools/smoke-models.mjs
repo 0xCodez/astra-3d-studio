@@ -6,7 +6,8 @@ import { changed, frame } from './smoke-frames.mjs';
 // The gallery reuses 11 geometries across 124 visible mesh instances.
 // Compare the inspector with the GLB the browser actually received.
 async function exported(response, name, meshes, triangles) {
-  const file = new URL('../examples/inspection/' + name + '.glb', import.meta.url);
+  const vessel = ['skiff', 'atlas'].includes(name);
+  const file = new URL((vessel ? '../studio/atlas/models/' : '../examples/inspection/') + name + '.glb', import.meta.url);
   const bytes = await response.body();
   assert(bytes.equals(await readFile(file)), name + '.glb differs from the checked-in export');
   assert.equal(bytes.toString('ascii', 0, 4), 'glTF');
@@ -23,16 +24,16 @@ async function exported(response, name, meshes, triangles) {
       label: material.name.replace(/ \/ PBR$/, ''),
       metal: Number((pbr.metallicFactor ?? 1).toFixed(3)),
       rough: Number((pbr.roughnessFactor ?? 1).toFixed(3)),
-      base: '#' + new Color().fromArray(pbr.baseColorFactor).getHexString(),
+      base: '#' + new Color().fromArray(pbr.baseColorFactor ?? [1, 1, 1, 1]).getHexString(),
     };
   });
-  return { meshes, materials };
+  return { meshes, materials, vessel };
 }
 
 async function checkMenu(page, model, target, selection) {
   const probe = page.locator('summary');
   assert.equal(await page.locator('#values').textContent(),
-    model.meshes + ' meshes · ' + model.materials.length + ' materials');
+    model.meshes + (model.vessel ? ' parts · ' : ' meshes · ') + model.materials.length + ' materials');
   await probe.click();
   const rows = page.locator('#list button');
   const shown = await rows.evaluateAll(buttons => buttons.map(button => {
@@ -83,4 +84,24 @@ export async function inspect(page, lens, responses) {
   await page.locator('[data-pass=clay]').click();
   const clay = changed(lens, await frame(page, 'lens clay'));
   changed(wire, clay);
+
+  for (const [id, parts, tris, material, factors] of [
+    ['atlas', 91, 268260, 'ceramic orange | study', 'Metal 0.12 · Rough 0.46'],
+    ['skiff', 4, 99806, 'Boat nails', 'Metal 0.50 · Rough 0.46'],
+  ]) {
+    const before = responses.length;
+    await page.locator('[data-model=' + id + ']').click();
+    const matte = changed(clay, await frame(page, id + ' clay'));
+    assert.equal(responses.length, before + 1, id + ' should be loaded once, on selection');
+    const hull = await exported(responses.at(-1), id, parts, tris);
+    await page.locator('[data-pass=final]').click();
+    const colour = changed(matte, await frame(page, id + ' final'));
+    await checkMenu(page, hull, material, factors);
+    await page.locator('[data-pass=wire]').click();
+    changed(colour, await frame(page, id + ' wire'));
+    await page.locator('[data-pass=clay]').click();
+  }
+  await page.locator('[data-model=atlas]').click();
+  await frame(page, 'cached atlas');
+  assert.equal(responses.length, 4, 'The studio should reuse all four exports');
 }

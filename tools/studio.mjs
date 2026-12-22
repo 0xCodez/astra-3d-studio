@@ -33,6 +33,7 @@ function main() {
   } else if (action === 'brief') {
     const folder = createBrief(root, args);
     console.log(`Created ${folder}/BRIEF.md
+Start with the examples in BRIEF.md and record the evidence in ${folder}/REFERENCES.md.
 This is a calibration scene. An artist or agent still needs to build your idea.
 Preview with npm run dev and open /${folder}/
 Capture with npm run render -- ${folder} --out ../${basename(folder)}-proof`);

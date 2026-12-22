@@ -32,12 +32,17 @@ test('the default route requests a frozen clean frame, including an explicit zer
   assert.equal(routeFor(request, 'wire'), '/examples/light/?t=0&ui=0&pass=wire&view=full');
 });
 
-test('all supported views and both inspection models are explicit', () => {
+test('all supported views and four inspection models are explicit', () => {
   for (const [name, view] of [['physics', 'cutaway'], ['flags', 'loops'], ['light', 'foot']]) {
     assert.equal(examples(name, '--view', view).view, view);
     assert.equal(examples(name, '--view=detail').view, 'detail');
   }
   assert.equal(examples('inspection').model, 'lens');
+  for (const id of ['lens', 'hall', 'atlas', 'skiff']) {
+    const request = examples('inspection', '--model', id);
+    assert.equal(request.model, id);
+    assert(routeFor(request, 'wire').endsWith('&model=' + id));
+  }
   const request = examples('inspection', '--view=detail', '--model', 'hall', '--time', '.625',
     '--width=360', '--height', '780');
   assert.equal(request.height, 780);

@@ -35,8 +35,8 @@ export function parseCapture(args) {
   if (!views.includes(view)) throw Error('Available views for this scene are ' + views.join(', ') + '.');
   const inspection = scene === 'examples/inspection';
   const model = options.model ?? (inspection ? 'lens' : null);
-  if (inspection ? !['lens', 'hall'].includes(model) : model !== null) {
-    throw Error('Use --model lens or --model hall only with examples/inspection.');
+  if (inspection ? !['lens', 'hall', 'atlas', 'skiff'].includes(model) : model !== null) {
+    throw Error('Choose --model lens, hall, atlas or skiff only with examples/inspection.');
   }
   const seconds = options.time ?? '0';
   const time = Number(seconds);

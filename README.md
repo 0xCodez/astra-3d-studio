@@ -1,10 +1,40 @@
 # [![Astra 3D Studio](.github/astra-3d-studio.jpg)](https://0xcodez.github.io/astra-3d-studio/)
 
-An agent-ready 3D workshop. Brief a scene in one sentence, study light, materials and physics, then build and render it in **Three.js**, **Blender** or **Unreal Engine**. All five studies build geometry, materials, light, motion and sound in code. They use no generated images or downloaded art.
+[**Open the studio**](https://0xcodez.github.io/astra-3d-studio/) · [Shot library](https://0xcodez.github.io/astra-3d-studio/atlas/) · [Interactive team map](https://0xcodez.github.io/astra-3d-studio/map/) · [Quick start](START_HERE.md) · [Download ZIP](https://codeload.github.com/0xCodez/astra-3d-studio/zip/refs/heads/main)
 
-[![Astra 3D Studio workflow. Fable 5.2 directs and reviews, GPT-6.3 Astra leads production, and Opus 5.5 supports specialist tasks across Three.js, Blender and Unreal Engine.](.github/studio-workflow.svg)](#architecture)
+**Describe one scene.** Astra 3D Studio helps a coding agent choose useful examples, study the real materials, build the geometry and check the result. Work in **Three.js**, **Blender** or **Unreal Engine**. The library contains 15 visual studies from three films, 34 images, three short clips with sound and two models you can turn in your browser.
 
-[Quick start](#quick-start) · [Five studies](#five-studies) · [Architecture](#architecture) · [The 50-Tool Stack](#the-50-tool-stack)
+> A loaded wooden skiff passes a wet basalt wall at dawn. Show one paddle stroke in six seconds. Check the grip, the loaded waterline and where the wake begins.
+
+| Your setup | Start here |
+| --- | --- |
+| Chat that can see images | Attach the [20-page illustrated field guide](https://0xcodez.github.io/astra-3d-studio/studio/atlas/Astra-Field-Guide.pdf) with your sentence. |
+| Text-only chat | Attach [llms.txt](llms.txt). All 15 studies include a construction decision, a real-world reference and a test. |
+| Coding agent | Open the [repository](START_HERE.md), read [AGENTS.md](AGENTS.md), then send the sentence. **New brief** on the [home page](https://0xcodez.github.io/astra-3d-studio/) prepares instructions for the selected engine. **Print / PDF** includes the matching frames. |
+| Hands-on | [Start locally](#quick-start) · [Five interactive demos](#five-studies) · [Architecture](#architecture) · [The 50-Tool Stack](#the-50-tool-stack) |
+
+## From first take to film
+
+| SLOP · early Atlas | WOW · selected Atlas |
+| --- | --- |
+| [![A bubble canopy above a smooth tube, surrounded by near copies](studio/atlas/frames/atlas-early.jpg)](https://0xcodez.github.io/astra-3d-studio/studio/atlas/compare.html) | [![A recessed bridge, angular bow and open spans between the hull and tool pods](studio/atlas/frames/atlas.jpg)](https://0xcodez.github.io/astra-3d-studio/examples/inspection/?model=atlas) |
+| The dome could sit anywhere on the tube. Remove the paint and it is difficult to tell what the craft does. | The windshield follows the deck. Daylight shows between the tool pods and the shoulders. Each escort has a different job. |
+
+Try it in [3D](https://0xcodez.github.io/astra-3d-studio/examples/inspection/?model=atlas). Switch to **Clay**, turn the hull and shrink the silhouette to 180 pixels. Can you still identify the bow, waist and outboard pods? [Compare seven versions side by side](https://0xcodez.github.io/astra-3d-studio/studio/atlas/compare.html).
+
+Opus 5.5 built the early Atlas. Opus 5.6 implemented the revised geometry under GPT-6.3 Astra’s direction. Astra assembled the final shot. The camera, terrain and lighting changed too. The labels record a choice of design for this film. [Production notes and credits](studio/atlas/CREDITS.md) explain the scope of each export.
+
+## What to study
+
+| [Water and spray](https://0xcodez.github.io/astra-3d-studio/atlas/?study=surf) | [A field in the wind](https://0xcodez.github.io/astra-3d-studio/atlas/?study=field) | [Snow and rock](https://0xcodez.github.io/astra-3d-studio/atlas/?study=ice) |
+| --- | --- | --- |
+| ![A wave reaches the basalt](studio/atlas/frames/petrel.jpg) | ![Solace hovering over a field](studio/atlas/frames/solace.jpg) | ![Kestrel over a glacier](studio/atlas/frames/kestrel.jpg) |
+| Track one rock through the impact. Foam stays behind. | Watch one root and a moving patch of light. | Check where a slope catches snow and where bare rock breaks through. |
+| [A skiff under load](https://0xcodez.github.io/astra-3d-studio/examples/inspection/?model=skiff) | [Canyon relief](https://0xcodez.github.io/astra-3d-studio/atlas/?study=canyon) | [Costume and terrain](https://0xcodez.github.io/astra-3d-studio/atlas/?study=wardrobe) |
+| ![Planks and ropes on the river skiff](studio/atlas/frames/skiff.jpg) | ![Meridian above the canyon floor](studio/atlas/frames/meridian.jpg) | ![Winter clothing on the traveller](studio/atlas/frames/winter.jpg) |
+| Read the sheer, seats and load path. | Find the gully that cuts across the beds. | Locate the shoulder under the pack. |
+
+Explore [all studies](studio/atlas/README.md) from Skyfleet, Jade Passage and Twenty Worlds. Follow [a real reference into the material](studio/atlas/SOURCING.md), try the [Python experiments](studio/atlas/lab/README.md) or read the [structured catalogue](studio/atlas/index.json). The GLBs are static teaching exports with simplified shaders. Private reference images and full film projects stay outside the kit.
 
 ## Five studies
 
@@ -26,25 +56,35 @@ Every study ships with three passes (final, clay and wireframe) so you can judge
 
 ## Quick start
 
-Requires Node.js 22.12+ or 24+.
+Use Node 22.12 or later in the 22 series, or Node 24+. For a fresh copy run the following commands.
 
 ```sh
+git clone https://github.com/0xCodez/astra-3d-studio.git
+cd astra-3d-studio
 npm ci
 npm run doctor        # which tools are available locally
 npm run dev           # open the printed local origin
 ```
 
-The landing page is `index.html`. The studies are under `/examples/<name>/`.
+The studio opens at the printed local address. Visit `/atlas/` and `/map/`. The search runs in your browser and matches English keywords. The shell tools work from the project root.
+
+```sh
+npm run study -- "water, fields, mountains"
+npm run study -- --id skiff,stroke --out crossing --media --pdf
+npm run models
+```
+
+The second command prepares a focused attachment, `renders/studies/crossing/Studio.pdf`, plus selected material, images and code. Use `npm run models` to package **all four GLBs** and the viewer for offline use at `renders/studies/models.html`. Choose fresh names for subsequent exports. [Browser setup](START_HERE.md) covers Chromium and local capture.
 
 ### Turn an idea into a scene
 
 ```sh
 npm run brief -- "A brass tide dial with a blue enamel face and a turning moon" --slug tide-dial
-npm run dev           # open /work/tide-dial/
+# With the local site running, open /work/tide-dial/ and implement the brief.
 npm run render -- work/tide-dial --out ../tide-dial-proof
 ```
 
-`npm run brief` copies the [scene template](templates/scene/) into `work/<slug>/` with a calibration gyroscope, the original request and a review checklist. It runs no language model. Give the generated `BRIEF.md` to a coding agent (Codex, T3 Code, Claude Code or similar) or build the subject yourself. See [docs/brief.md](docs/brief.md) for how to split the work between agents and [START_HERE.md](START_HERE.md) for a full setup guide.
+`npm run brief` copies the [scene template](templates/scene/) into `work/<slug>/` with a calibration gyroscope, your request, matching studies, evidence templates and a review checklist. It runs no language model. Give the generated `BRIEF.md` to a coding agent (Codex, T3 Code, Claude Code or similar) or build the subject yourself. See [docs/brief.md](docs/brief.md) for how to split the work between agents and [START_HERE.md](START_HERE.md) for a full setup guide.
 
 ## Engines
 
@@ -60,32 +100,46 @@ npm run render -- work/tide-dial --out ../tide-dial-proof
 
 [Open the interactive architecture map](https://0xcodez.github.io/astra-3d-studio/map/) · [Open the studio diagram](.github/studio-workflow.svg) · [Walk through a brief](docs/brief.md)
 
-You set the goal and approve the result. The local CLI creates the scene files and review checklist. Choose which agents to involve and share the brief with them.
+[![Studio workflow with Astra modelling, Opus researching and Fable directing and reviewing](.github/studio-workflow.svg)](https://0xcodez.github.io/astra-3d-studio/map/)
 
-| Model | Role | Handoff |
+The [agent instructions](AGENTS.md) define who owns each decision. The local tools prepare files and examples. A host with access to the named models handles delegation. A solo assistant should disclose unavailable roles and label self-review.
+
+| When | Owner | Evidence handed on |
 | --- | --- | --- |
-| **Astra 6.3** | Production lead | Builds the scene, directs the camera, lights and animates the shot, then mixes sound and exports the result. |
-| **Fable 5.2** | Direction and review | Turns the brief into a timed shot list. Reviews frames and sends timecoded notes back to Astra. |
-| **Opus 5.5** | Specialist support | Takes on a Blender rig, Unreal sequence or pipeline task and returns the asset or code for integration. |
+| Brief and research | Fable 5.2, [reference scout](.claude/agents/reference-scout.md), artists and reviewers | Inspect real photos and motion online. Record the URL, exact detail, time, limits and a concrete test. Honour network and privacy constraints. |
+| Before motion or material work | Opus 5.6 · [physics](.claude/agents/physics-researcher.md) | Forces, contacts, delays, environmental response, highlight behaviour and sound. |
+| Before character work | Opus 5.6 · [character and costume](.claude/agents/character-researcher.md) | Pose, reach, clothing construction, style, prop grip and silhouette in the intended camera. |
+| Construction | **GPT-6.3 Astra Persistent** · [lead modeller](studio/astra-task.md) | Designs and builds **all visible models** including complex Blender geometry. Owns materials, animation, lighting, sound, assembly and export. |
+| Technical support | Opus 5.6 | Rigs, weights, caches, conversions, editor integration and tools. |
+| One revision | Independent [form](.claude/agents/form-reviewer.md), [world](.claude/agents/world-reviewer.md) and [motion](.claude/agents/motion-reviewer.md) reviewers | Specific observations by shot, frame and location, plus a repeatable test. |
+| Final review | Fable 5.2 | Look at the frames blind, then consolidate evidence and return a verdict. Retest the major fixes. |
+
+[Research handoff](studio/research.md) · [Review workflow](studio/review.md) · [Claude roles](.claude/agents/) · [Codex roles](.codex/agents/) · [Portable scene rules](AGENTS.md)
 
 <details>
 <summary>Repository layout</summary>
 
 ```
-index.html, studio/   landing page
+AGENTS.md, CLAUDE.md  workflow and research handoff
+index.html, studio/   studio and local brief builder
+atlas/                interactive film library
+studio/atlas/         frames, clips, GLBs, study notes and Python experiments
+public/map/           architecture and role prompts
 examples/             four interactive studies (inspection, light, physics, flags)
 templates/scene/      starting point for `npm run brief`
 adapters/blender/     Blender scripts: studies, finishes, turntables, GLB export
 adapters/unreal/      Unreal Engine bridge, interchange and gallery scripts
 gallery/              rendered stills used by the page and the docs (final, clay, wire)
 docs/                 build notes for every study
-tools/                CLI: doctor, brief, render, checks
+tools/                doctor, brief, study, observe, models, render and checks
 tests/                Node test suite
 ```
 
 </details>
 
 ## The 50-Tool Stack
+
+This is a reference directory. The studio builds its visual work in code and follows [AGENTS.md](AGENTS.md). These external projects are optional and separate from the installation.
 
 These 50 repositories cover the tools used in Astra 3D Studio, optional extensions and research references. The interactive studies run on Three.js, with Playwright for frame checks. [Blender](docs/blender.md) and [Unreal Engine](docs/unreal.md) run separately.
 
@@ -173,6 +227,6 @@ Each license link points to the upstream project. Before shipping a build, check
 ```sh
 npm test              # unit tests for brief, capture and repository checks
 npm run check         # required files, gallery images, GLBs, links, no local paths or secrets
-npm run test:browser  # headless smoke test of the page and studies
 npm run build         # static site in dist/
+npm run test:browser  # headless smoke test of the production site
 ```

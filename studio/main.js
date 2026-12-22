@@ -1,5 +1,9 @@
 // Astra 3D Studio landing page: study chooser, render passes, image viewer and brief builder.
-// No network requests and no storage; everything here runs on the static page.
+// Brief text stays local. Only public example assets are loaded.
+
+import { instruction as composeBrief } from './instruction.js';
+import { selectChapters } from './library.js';
+import { preparePrint, saveBrief } from './handout.js';
 
 const REPO = 'https://github.com/0xCodez/astra-3d-studio';
 const docs = name => `${REPO}/blob/main/docs/${name}.md`;
@@ -100,11 +104,15 @@ function preload(study) {
 function showImage() {
   const study = STUDIES[state.study];
   const src = study.passes[state.pass];
-  if (view.render.getAttribute('src') === src) return;
+  if (view.render.src === src) {
+    view.render.classList.remove('fading');
+    return;
+  }
   view.render.classList.add('fading');
   const next = new Image();
   next.src = src;
   const swap = () => {
+    if (src !== STUDIES[state.study].passes[state.pass]) return;
     view.render.src = src;
     view.render.alt = study.alts[state.pass];
     view.render.classList.remove('fading');
@@ -183,41 +191,50 @@ const instruction = $('#instruction');
 const hint = $('#hint');
 const defaultHint = hint.textContent;
 
-const ENGINE_STEPS = {
-  'Three.js': [
-    'Run `npm ci`, then `npm run brief -- "<idea>"`. It creates `work/<slug>/` from the scene template with a calibration gyroscope.',
-    'Replace the calibration object with the requested subject. Keep `?t=`, `?pass=final|clay|wire` and `window.__frameReady` working.',
-  ],
-  Blender: [
-    'Read `docs/blender.md` and start from the adapters in `adapters/blender/` (study, finishes, turning, bench, instrument).',
-    'Build geometry and procedural materials by script, render final, clay and wireframe passes, and export a GLB for `examples/inspection/`.',
-  ],
-  'Unreal Engine': [
-    'Read `docs/unreal.md`. Plan with `python3 -B adapters/unreal/bridge.py plan --full` before opening the editor.',
-    'Create a fresh content-only project, build the map from an editor script, and export a GLB for `examples/inspection/`.',
-  ],
-};
+$('#save').addEventListener('click', () => {
+  if (!idea.value.trim()) return idea.focus();
+  refreshInstruction();
+  saveBrief(idea.value, instruction.value);
+});
+$('#print').addEventListener('click', async event => {
+  if (!idea.value.trim()) return idea.focus();
+  const button = event.currentTarget;
+  button.disabled = true;
+  refreshInstruction();
+  const text = instruction.value;
+  try {
+    const sheets = await preparePrint(idea.value, text);
+    if (!brief.open || text !== instruction.value) return;
+    document.body.append(sheets);
+    document.body.classList.add('printing-brief');
+    const done = () => {
+      document.body.classList.remove('printing-brief');
+      sheets.remove();
+    };
+    window.addEventListener('afterprint', done, { once: true });
+    try { window.print(); }
+    catch (err) { done(); throw err; }
+  } catch {
+    hint.textContent = 'The print preview could not load. Save TXT to keep the brief and its links.';
+  } finally { button.disabled = false; }
+});
 
-function buildInstruction() {
-  const text = idea.value.trim() || '<describe the scene>';
-  const steps = [
-    ...ENGINE_STEPS[engine.value].map(step => step.replace('<idea>', text.replace(/"/g, "'"))),
-    'Agree on dimensions in metres, material slot names and moving pivots before splitting work between agents.',
-    'Build everything in code: geometry, materials and light. Do not use generated images or downloaded art.',
-    'Inspect real frames: three passes, a narrow phone view and the hardest camera angle. Fix the biggest mismatch and repeat.',
-    'Record measurements and visual judgements separately in `QA.md`, then list what you would still improve.',
-  ];
-  return [
-    `You are working in the Astra 3D Studio repository (${REPO}).`,
-    '',
-    `Scene: ${text}`,
-    `Build in: ${engine.value}`,
-    '',
-    ...steps.map((step, index) => `${index + 1}. ${step}`),
-  ].join('\n');
+function refreshInstruction() {
+  instruction.value = composeBrief(idea.value, engine.value);
+  for (const button of $$('.brief-actions button')) button.disabled = !idea.value.trim();
+  const list = $('#suggestions');
+  list.replaceChildren();
+  const matches = selectChapters(idea.value);
+  for (const study of matches) {
+    const link = document.createElement('a');
+    link.href = './atlas/?study=' + study.id;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = study.title;
+    list.append(link);
+  }
+  list.parentElement.hidden = !matches.length;
 }
-
-function refreshInstruction() { instruction.value = buildInstruction(); }
 
 async function copy(text) {
   try {

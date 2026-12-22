@@ -98,10 +98,16 @@ export function checkLinks(files, documents, errors) {
         return report('invalid URL encoding in local link');
       }
       count++;
-      let dest = !target ? file : path.join(target.startsWith('/') ? '.' : path.dirname(file), target);
+      const source = file.endsWith('.html') && file.startsWith('public/') ? file.slice('public/'.length) : file;
+      let dest = !target ? file : path.join(target.startsWith('/') ? '.' : path.dirname(source), target);
       dest = dest.replace(/\/$/, '');
       if (!dest) dest = '.';
       if (dest === '..' || dest.startsWith('../')) return report('link leaves the repository');
+      // Vite exposes public/ at the site root, including the static architecture map.
+      if (file.endsWith('.html') && !files.has(dest) && !directories.has(dest)) {
+        const asset = path.join('public', dest);
+        if (files.has(asset) || directories.has(asset)) dest = asset;
+      }
       if (directories.has(dest)) {
         if (file.endsWith('.md') && !id) return;
         const readme = path.join(dest, 'README.md');

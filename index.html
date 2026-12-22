@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
   <title>Astra 3D Studio · A workshop for coding agents</title>
-  <meta name="description" content="Explore five interactive 3D studies, inspect their materials and give your coding agent a short scene brief. Three.js, Blender and Unreal Engine.">
+  <meta name="description" content="Explore 15 film studies and five interactive 3D demonstrations. Compare early frames with the final shot and brief an agent for Three.js, Blender or Unreal Engine.">
   <link rel="icon" href="./studio/mark.svg">
   <link rel="stylesheet" href="./studio/style.css">
 </head>
@@ -19,17 +19,37 @@
   </svg>
   <header class="mast wrap">
     <a href="./" class="brand"><img src="./studio/mark.svg" width="34" height="34" alt="">Astra 3D Studio</a>
-    <nav aria-label="Studio"><a href="#studies">Studies</a><a href="#field">Field notes</a>
+    <nav aria-label="Studio"><a href="./atlas/">Shot library</a><a href="#studies">Demos</a><a href="./map/">Team map</a><a href="#field">Field notes</a>
       <a href="https://github.com/0xCodez/astra-3d-studio">GitHub <svg><use href="#out"/></svg></a>
     </nav>
     <button class="primary open-brief"><svg><use href="#plus"/></svg>New brief</button>
   </header>
   <main>
+    <section class="wrap" aria-labelledby="films-title">
+      <div class="feature">
+        <div class="intro">
+          <p class="eyebrow">Film studies <span> / </span> Vol. 01</p>
+          <h1 id="films-title">The shot<br> library.</h1>
+          <p>Follow a wave from first swell to spray. Cut a cockpit into the hull. See what changed between the first render and the film.</p>
+          <a class="primary" href="./atlas/">Explore 15 studies <svg><use href="#next"/></svg></a>
+          <div class="read"><a href="./studio/atlas/Astra-Field-Guide.pdf" download>Field guide ↓</a><a href="./llms.txt" download>LLM text ↓</a></div>
+        </div>
+        <a class="still" href="./atlas/?study=lagoon">
+          <img src="./studio/atlas/frames/aureole.jpg" alt="Aureole crossing a turquoise lagoon between limestone arches" fetchpriority="high">
+          <span>Skyfleet &nbsp; / &nbsp; Aureole <svg><use href="#next"/></svg></span>
+        </a>
+      </div>
+      <div class="routes">
+        <a href="./atlas/?study=hull"><img src="./studio/atlas/frames/atlas.jpg" alt=""><span><small>First take to film</small>Rebuild Atlas</span><svg><use href="#next"/></svg></a>
+        <a href="./examples/inspection/?model=skiff"><img src="./studio/atlas/frames/skiff.jpg" alt=""><span><small>3D inspection</small>Inside a skiff</span><svg><use href="#cube"/></svg></a>
+        <a href="./atlas/?study=wardrobe"><img src="./studio/atlas/frames/winter.jpg" alt=""><span><small>Twenty Worlds</small>Cloth &amp; climate</span><svg><use href="#next"/></svg></a>
+      </div>
+    </section>
     <section class="wrap showcase" id="studies" aria-label="Interactive studies">
       <div class="stage">
         <div class="description">
           <p class="eyebrow"><span class="token" id="number">01</span> <span id="discipline">Optics &amp; materials</span></p>
-          <h1 id="name">Meridian<br>No. 7</h1>
+          <h2 id="name">Meridian<br>No. 7</h2>
           <p id="caption">Follow the engraving around a brass field lens. Pick a surface to see how leather, glass and metal catch the same light.</p>
           <div class="actions">
             <a class="primary" id="launch" href="./examples/inspection/?model=lens"><svg><use href="#cube"/></svg>Open in 3D</a>
@@ -38,7 +58,7 @@
           <p id="spec">Blender Cycles · 73 meshes · 16 materials</p>
         </div>
         <div class="art">
-          <img id="render" src="./gallery/blender/meridian.jpg" width="1800" height="1200" fetchpriority="high" alt="Brass field lens with a graduated aperture ring resting on walnut">
+          <img id="render" src="./gallery/blender/meridian.jpg" width="1800" height="1200" alt="Brass field lens with a graduated aperture ring resting on walnut">
           <div class="passes" role="group" aria-label="Render pass">
             <button data-mode="0" aria-pressed="true">Final</button><button data-mode="1" aria-pressed="false">Clay</button><button data-mode="2" aria-pressed="false">Wireframe</button>
           </div>
@@ -63,13 +83,14 @@
     <section id="handoff" class="wrap handoff">
       <div><p class="eyebrow">Working with an agent</p>
         <h2>Start with one sentence.</h2>
-        <p>Give Codex, T3 Code or a coding agent in ChatGPT your idea. The studio supplies a scene template, roles for parallel work and checks for scale, light and motion.</p>
+        <p>Describe one action in English. Your brief includes matching film studies, real details to research and a test for the finished shot. Copy it to an agent with access to this project.</p>
         <button class="primary open-brief">Write a brief <svg><use href="#next"/></svg></button>
         <a class="underline" href="https://github.com/0xCodez/astra-3d-studio/blob/main/START_HERE.md">Setup guide <svg><use href="#out"/></svg></a>
+        <p class="get-kit"><a href="https://codeload.github.com/0xCodez/astra-3d-studio/zip/refs/heads/main">Download studio (ZIP)</a> · <a href="./llms.txt" download>Chat handbook (TXT)</a></p>
       </div>
       <figure class="terminal">
         <div><span>brief.md</span><button class="copy-example" aria-label="Copy this example"><svg><use href="#copy"/></svg>Copy</button></div>
-        <blockquote>Build a tide clock for a harbour café. Give it a salt-worn rim and a winding key that works.</blockquote>
+        <blockquote>A loaded skiff passes a wet basalt wall at dawn. Show one paddle stroke in six seconds. Check where the wake begins.</blockquote>
         <figcaption>Three.js &nbsp; / &nbsp; Desktop + touch &nbsp; / &nbsp; Three passes</figcaption>
       </figure>
     </section>
@@ -109,10 +130,15 @@
     <form>
       <label for="idea">What should the viewer notice or do?</label>
       <textarea id="idea" required maxlength="1600" rows="3"></textarea>
+      <div class="matches" hidden><span>Related studies</span><div id="suggestions"></div></div>
       <label for="engine">Build in</label>
       <select id="engine"><option>Three.js</option><option>Blender</option><option>Unreal Engine</option></select>
       <details><summary>See the full instruction</summary><textarea readonly id="instruction" rows="7" aria-label="Full instruction"></textarea></details>
-      <button class="primary" type="submit"><svg><use href="#copy"/></svg>Copy brief</button>
+      <div class="brief-actions">
+        <button class="primary" type="submit"><svg><use href="#copy"/></svg>Copy brief</button>
+        <button type="button" id="save">Save TXT</button>
+        <button type="button" id="print">Print / PDF</button>
+      </div>
       <p id="hint" role="status">Paste it into a coding agent with repository access. This page sends nothing.</p>
     </form>
   </dialog>

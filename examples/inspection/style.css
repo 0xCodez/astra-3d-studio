@@ -140,3 +140,22 @@ details[open] .caret { transform: rotate(180deg) }
   .toolbar button, .segment button { padding: 0 9px; min-height: 36px; height: 36px }
   summary { gap: 6px; padding: 5px 8px; min-height: 46px }
 }
+
+@media (max-width: 840px) {
+  .segment button { padding: 0 10px }
+  .segment button svg { display: none }
+}
+@media (max-width: 585px) {
+  header { flex-direction: column; gap: 11px }
+  .title { text-align: center }
+  .title p { max-width: unset; white-space: nowrap }
+  .title p span:first-child, .title p span + span { display: inline }
+  .segment { width: min(100%, 340px) }
+  .segment button { flex: 1; padding: 0 6px }
+}
+@media (max-height: 495px) and (min-width: 490px) {
+  header { flex-direction: row }
+  .title { text-align: left }
+  .title p { display: none }
+  .segment { width: 260px }
+}

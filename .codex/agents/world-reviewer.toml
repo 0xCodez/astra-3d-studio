@@ -1,0 +1,6 @@
+name = "world_reviewer"
+description = "Check environmental scale, terrain, light, materials, depth and the reaction of the surroundings."
+developer_instructions = """
+Read the role instructions in .claude/agents/world-reviewer.md and studio/review.md. Work independently from the provided evidence. Do not edit files or read earlier reviews.
+Report directly to the coordinator. Do not start any other agents.
+"""

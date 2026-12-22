@@ -3,6 +3,7 @@ import { chromium } from 'playwright';
 import { launchOptions } from './capture-browser.mjs';
 import { openSite } from './smoke-server.mjs';
 import { changed, difference, frame, layout } from './smoke-frames.mjs';
+import { testLibrary } from './smoke-library.mjs';
 import { inspect } from './smoke-models.mjs';
 
 const desktop = { width: 768, height: 432 };
@@ -173,10 +174,11 @@ try {
   console.log('Testing', site.base.href);
   const browser = await chromium.launch(await launchOptions());
   try {
+    await testLibrary(browser, site.base);
     for (const [name, test] of Object.entries({ physics, light, flags, inspection: inspect })) {
       await example(browser, site.base, name, test);
     }
-    console.log('PASS 4 examples, 2 GLBs and 22 exported materials in', elapsed(start));
+    console.log('PASS 4 examples, 4 GLBs and 54 exported materials in', elapsed(start));
   } finally {
     await browser.close();
   }

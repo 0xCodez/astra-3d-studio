@@ -1,0 +1,4 @@
+interface:
+  display_name: "Astra Detail"
+  short_description: "Refine scene detail, movement and sound"
+  default_prompt: "Use $astra-detail to find the most visible simplifications, improve them in the chosen style and verify the result."

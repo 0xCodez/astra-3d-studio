@@ -8,10 +8,16 @@ const ignored = new Set(['work', 'renders', 'node_modules', 'dist']);
 const scenes = ['flags', 'inspection', 'light', 'physics'];
 const required = [
   'package.json', 'package-lock.json', 'tools/studio.mjs', 'tools/capture.mjs',
+  'AGENTS.md', 'CLAUDE.md', 'README.md', 'START_HERE.md', 'llms.txt', 'public/map/index.html',
+  'atlas/index.html', 'atlas/main.js', 'atlas/style.css', 'studio/library.js', 'studio/handout.js',
+  'studio/instruction.js', 'studio/research.md', 'studio/review.md', 'studio/review-template.md', 'studio/astra-task.md',
+  'studio/atlas/index.json', 'studio/atlas/SHA256SUMS', 'studio/atlas/Astra-Field-Guide.pdf',
+  'studio/atlas/compare.html', 'studio/atlas/README.md', 'studio/atlas/CREDITS.md', 'studio/atlas/SOURCING.md',
+  'tools/study.mjs', 'tools/models.mjs', 'tools/observe.mjs', 'tools/lib/study-print.mjs', 'tools/smoke-library.mjs',
   ...['blender', 'brief', 'capture', 'highwater', 'unreal', ...scenes].map(name => 'docs/' + name + '.md'),
   ...scenes.flatMap(name => ['index.html', 'style.css', 'main.js'].map(file => 'examples/' + name + '/' + file)),
   ...['index.html', 'style.css', 'main.js', 'geometry.js', 'lighting.js', 'materials.js', 'motion.js',
-    'qa.js', 'stage.js', 'QA.md', 'BRIEF.md'].map(file => 'templates/scene/' + file),
+    'qa.js', 'stage.js', 'QA.md', 'BRIEF.md', 'REFERENCES.md', 'CREDITS.md', 'DECISIONS.md', 'PROMPTS.md'].map(file => 'templates/scene/' + file),
   ...['study', 'turning', 'instrument', 'bench', 'finishes'].map(name => 'adapters/blender/' + name + '.py'),
   ...['bridge', 'gallery', 'interchange', 'materialize'].map(name => 'adapters/unreal/' + name + '.py'),
   ...gallery, ...Object.keys(models),
@@ -78,7 +84,7 @@ export function check(root) {
       if (!bytes.length && (required.includes(file) || /^(examples|templates)\//.test(file))) {
         errors.push(file + ' empty required file');
       }
-      if (file.startsWith('gallery/') && /\.jpe?g$/i.test(file)) checkJPEG(bytes);
+      if ((file.startsWith('gallery/') || file.startsWith('studio/atlas/frames/')) && /\.jpe?g$/i.test(file)) checkJPEG(bytes);
       else if (Object.hasOwn(models, file)) hygiene(file, checkGLB(bytes, models[file]), errors);
       else if (!bytes.includes(0)) {
         const text = bytes.toString('utf8');
@@ -86,8 +92,10 @@ export function check(root) {
         if (file.endsWith('.json')) {
           try { JSON.parse(text); } catch { errors.push(file + ' invalid JSON'); }
         }
-        if (file === 'templates/scene/BRIEF.md' && !text.includes('__IDEA__')) {
-          errors.push(file + ' missing __IDEA__ placeholder');
+        if (file === 'templates/scene/BRIEF.md') {
+          for (const marker of ['__IDEA__', '__STUDIES__']) {
+            if (!text.includes(marker)) errors.push(file + ' missing ' + marker + ' placeholder');
+          }
         }
       }
     } catch (error) {

@@ -9,13 +9,14 @@ const requestedTime = Number(params.get('t'));
 const TIMELINE = { orbit: 16, move: 540, highlight: 720 };
 const turn = (Number.isFinite(requestedTime) ? requestedTime : 0) % TIMELINE.orbit / TIMELINE.orbit;
 const phase = 2 * Math.PI * turn;
-const names = { lens: 'Meridian', hall: 'Brass gallery' };
+const names = { lens: 'Meridian', hall: 'Brass gallery', atlas: 'Atlas', skiff: 'River skiff' };
+const sources = { lens: 'Blender', hall: 'Unreal export', atlas: 'Skyfleet', skiff: 'Jade Passage' };
 const canvas = $('#scene');
 const probe = $('#probe');
 const status = $('#status');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const state = {
-  model: params.get('model') === 'hall' ? 'hall' : 'lens',
+  model: Object.hasOwn(names, params.get('model')) ? params.get('model') : 'lens',
   pass: ['clay', 'wire'].includes(params.get('pass')) ? params.get('pass') : 'final',
   detail: params.get('view') === 'detail',
 };
@@ -45,7 +46,7 @@ function start() {
     const { model, detail, pass } = state;
     document.body.classList.toggle('gallery', model === 'hall');
     $('h1').textContent = names[model];
-    $('#source').textContent = model === 'lens' ? 'Blender' : 'Unreal export';
+    $('#source').textContent = sources[model];
     document.title = names[model] + ' · GLB browser preview';
     canvas.setAttribute('aria-label', names[model] + ', interactive 3D model');
     for (const key of ['model', 'pass']) {
@@ -55,7 +56,7 @@ function start() {
     }
     $('#detail').setAttribute('aria-pressed', detail);
     $('#detail span').textContent = detail ? 'Full view' : 'Detail';
-    if (writeURL) {
+    if (writeURL && location.protocol !== 'file:') {
       const url = new URL(location.href);
       url.searchParams.set('model', model);
       url.searchParams.set('pass', pass);
@@ -78,10 +79,11 @@ function start() {
     const vertical = hall ? Math.tan(THREE.MathUtils.degToRad(active.camera.fov) / 2) : .078 / .405;
     const horizontal = hall ? (state.detail ? .278 : .24) : .099 / .405;
     const fit = hall ? Math.min(wide ? .366 : .548, .309 / room) : .16 / room;
-    const halfFrame = Math.max(vertical, horizontal / aspect, fit);
+    const halfFrame = active.vessel ? Math.max(.78 / room, 1.19 / aspect) / 5 :
+      Math.max(vertical, horizontal / aspect, fit);
     camera.fov = 2 * THREE.MathUtils.radToDeg(Math.atan(halfFrame));
     const desktopShift = hall ? .016 : .042;
-    const shift = hall || state.detail ? (wide && !clean ? desktopShift : 0) : .052;
+    const shift = active.vessel ? 0 : hall || state.detail ? (wide && !clean ? desktopShift : 0) : .052;
     camera.setViewOffset(width, height, 0, (bottom - top) * .5 + shift * height, width, height);
     studio.resize(width, height);
     requestFrame();
@@ -90,13 +92,13 @@ function start() {
   function configureCamera() {
     const hall = active.id === 'hall';
     camera.near = hall ? .02 : .001;
-    camera.far = hall ? 60 : 12;
+    camera.far = hall ? 60 : active.vessel ? 40 : 12;
     controls.minAzimuthAngle = hall ? -.4 : -Infinity;
     controls.maxAzimuthAngle = hall ? .4 : Infinity;
     controls.minPolarAngle = hall ? 1.17 : .17;
-    controls.maxPolarAngle = hall ? 1.71 : Math.PI / 2;
-    controls.minDistance = hall ? 1.25 : .155;
-    controls.maxDistance = hall ? 6.51 : .66;
+    controls.maxPolarAngle = active.vessel ? Math.PI - .05 : hall ? 1.71 : Math.PI / 2;
+    controls.minDistance = active.vessel ? .55 : hall ? 1.25 : .155;
+    controls.maxDistance = active.vessel ? 12 : hall ? 6.51 : .66;
     measure();
   }
 
@@ -106,7 +108,12 @@ function start() {
     const target = hall ? new THREE.Vector3(0, 1.5, 0) :
       new THREE.Vector3(0, .046, detail ? -.002 : -.06);
     let offset;
-    if (hall) {
+    if (active.vessel) {
+      target.set(0, 0, 0);
+      offset = active.id === 'atlas' ? new THREE.Vector3(45, 24, 67) :
+        new THREE.Vector3(-.43, .55, 1);
+      offset.normalize().multiplyScalar(detail ? 2.25 : 5).applyAxisAngle(camera.up, phase);
+    } else if (hall) {
       offset = detail ? new THREE.Vector3(.47, .16, 2.05) :
         active.camera.getWorldPosition(new THREE.Vector3()).sub(target);
       offset.applyAxisAngle(camera.up, Math.sin(phase) * (detail ? .13 : .215));
@@ -207,7 +214,7 @@ function start() {
     $('#material').textContent = material ? label(material) : 'Pick a material';
     const values = material
       ? ['Metal ' + factor(material.metalness), 'Rough ' + factor(material.roughness)]
-      : [active.meshes.length + ' meshes', active.materials.length + ' materials'];
+      : [active.meshes.length + (active.vessel ? ' parts' : ' meshes'), active.materials.length + ' materials'];
     if (material?.transmission) values.push('IOR ' + material.ior.toFixed(2));
     $('#values').textContent = values.join(' · ');
     for (const [index, button] of [...$('#list').children].entries()) {

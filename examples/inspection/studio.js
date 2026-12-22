@@ -3,7 +3,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import lensURL from './meridian.glb?url';
 import hallURL from './gallery.glb?url';
 
-const assets = { lens: lensURL, hall: hallURL };
+import atlasURL from '../../studio/atlas/models/atlas.glb?url';
+import skiffURL from '../../studio/atlas/models/skiff.glb?url';
+
+const assets = { lens: lensURL, hall: hallURL, atlas: atlasURL, skiff: skiffURL };
 const loader = new GLTFLoader();
 const cache = new Map();
 
@@ -23,7 +26,17 @@ async function readModel(id) {
     materials.add(material);
   });
   if (id === 'hall') materials.forEach(galleryLight);
-  return { id, scene, camera: cameras[0], meshes, materials: [...materials] };
+  // Frame the two production exports on the same virtual table. Keep source
+  // coordinates intact, including node pivots, when switching material passes.
+  const vessel = id === 'atlas' || id === 'skiff';
+  if (vessel) {
+    const bounds = new THREE.Box3().setFromObject(scene, true);
+    const scale = 2 / Math.max(...bounds.getSize(new THREE.Vector3()).toArray());
+    scene.scale.multiplyScalar(scale);
+    scene.position.sub(bounds.getCenter(new THREE.Vector3()).multiplyScalar(scale));
+    scene.updateMatrixWorld(true);
+  }
+  return { id, scene, vessel, camera: cameras[0], meshes, materials: [...materials] };
 }
 
 export function loadModel(id) {
@@ -222,22 +235,23 @@ export function createStudio(canvas) {
       mesh.material = pass === 'wire' ? line : pass === 'clay' ? plaster : material;
     }
     const study = pass === 'clay';
-    scene.fog = hall ? null : new THREE.Fog(scene.background, .51, .77);
-    floor.visible = !hall;
-    key.position.set(...(hall ? [-2, 6.4, 2.7] : [-.15, .27, .115]));
-    key.target.position.set(...(hall ? [0, 1.55, -.7] : [0, .04, -.06]));
-    key.intensity = hall ? 1.59 : 1.55;
-    const extent = hall ? 5.7 : .129;
-    key.shadow.normalBias = hall ? .002 : .000028;
+    const vessel = model.vessel;
+    scene.fog = hall || vessel ? null : new THREE.Fog(scene.background, .51, .77);
+    floor.visible = !hall && !vessel;
+    key.position.set(...(vessel ? [3, 4, 5] : hall ? [-2, 6.4, 2.7] : [-.15, .27, .115]));
+    key.target.position.set(...(vessel ? [0, 0, 0] : hall ? [0, 1.55, -.7] : [0, .04, -.06]));
+    key.intensity = vessel ? 3.1 : hall ? 1.59 : 1.55;
+    const extent = vessel ? 1.55 : hall ? 5.7 : .129;
+    key.shadow.normalBias = vessel ? .001 : hall ? .002 : .000028;
     Object.assign(key.shadow.camera, {
       left: -extent, right: extent, bottom: -extent, top: extent,
-      near: .05, far: hall ? 16 : .8,
+      near: .05, far: vessel ? 11 : hall ? 16 : .8,
     });
     key.shadow.camera.updateProjectionMatrix();
-    rim.intensity = hall ? .14 : .81;
+    rim.intensity = vessel ? 2.1 : hall ? .14 : .81;
     warm.intensity = hall ? 2.4 : 0;
     cool.intensity = hall ? 1.45 : 0;
-    scene.environmentIntensity = hall ? .5 : .65;
+    scene.environmentIntensity = vessel ? .89 : hall ? .5 : .65;
     scene.environmentRotation.set(0, hall ? .25 : 0, 0);
     renderer.toneMappingExposure = study ? .85 : 1;
     renderer.shadowMap.needsUpdate = true;

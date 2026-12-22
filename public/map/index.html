@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Astra 3D Studio architecture map</title>
-<meta name="claude:search" content="A light Codex-styled interactive architecture map of Astra 3D Studio, an agent-ready 3D workshop for Three.js, Blender and Unreal Engine. Hover any part of the schema, such as an agent, a scene template file, a study or an engine adapter, to see its connections and the studio prompt for it in a panel at the bottom. Codex blue and violet palette with ChatGPT, OpenAI, Claude, Blender and Unreal marks, coloured group regions, monospace nodes and orthogonal arrows, like a code dependency diagram.">
+<link rel="icon" href="a/codex-app.png">
+<meta name="description" content="Explore the agents, research, film studies, code and independent reviews behind an Astra 3D Studio scene.">
 <style>
 @font-face{font-family:Geist;src:url(a/Geist-400.ttf);font-weight:400}
 @font-face{font-family:Geist;src:url(a/Geist-500.ttf);font-weight:500}
@@ -13,7 +14,7 @@
 @font-face{font-family:JBM;src:url(a/JBM-600.ttf);font-weight:600}
 :root{color-scheme:light;
 --bg:#f7f7fa;--card:#fff;--ink:#0d0d12;--soft:#5f6072;--faint:#9a9bab;--line:#e7e7ee;--edge:#8e90a3;
---acc:#4b42ff;--acc2:#8f86ff;--dir:#7c5cff;--tpl:#3d5afe;--stu:#1d9bf0;--eng:#0fa894;--rev:#f0a21a;--fnd:#6b6f80;--ag:#0d0d12;
+--res:#15767d;--eyes:#b44669;--acc:#4b42ff;--acc2:#8f86ff;--dir:#7c5cff;--tpl:#3d5afe;--stu:#1d9bf0;--eng:#0fa894;--rev:#f0a21a;--fnd:#6b6f80;--ag:#0d0d12;
 --mono:JBM,ui-monospace,"SF Mono",Menlo,monospace;--serif:Geist,-apple-system,"Segoe UI",sans-serif;--sans:Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
 
 *{box-sizing:border-box;min-width:0}
@@ -124,6 +125,37 @@ ol.steps small{display:block;color:var(--soft);font:12.5px/1.5 var(--mono);margi
 [hidden]{display:none!important}
 footer{color:var(--faint);font-size:13px;padding:22px 0 30px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#jump{max-width:100%;width:195px;font:500 14px var(--sans);padding:10px 12px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:10px}
+.dock-actions{display:flex;align-items:center;gap:7px}
+#dismiss{font-size:23px;width:42px;height:42px;line-height:1;border-radius:50%;background:none;border:1px solid var(--line)}
+.dock.idle .dock-actions{display:none}
+.dock .sub,.pc p{overflow-wrap:anywhere}
+.dock pre{overscroll-behavior:contain}
+.stage{touch-action:pan-y pan-x pinch-zoom}
+.g[role=button]:focus-visible{outline:2px solid var(--acc)}
+@media(max-width:760px){
+  .legend{gap:6px 14px;padding:12px;font-size:12px}
+  #jump{width:100%}
+  .legend label{margin-left:0}
+  .dock:not(.idle) .wrap{gap:9px;padding-block:10px}
+  .dock .sub span:not(:first-child),.dock .crow .chip:not(#d-agent){display:none}
+  .dock .crow{padding:4px 10px}
+  .dock .copy{padding:0 11px;font-size:13px}
+  .dock .sub{font-size:10px}
+  .dock:not(.idle) h3{font-size:17px;overflow-wrap:anywhere}
+  .dock pre{max-height:min(23vh,170px)}
+  .dock{max-height:52dvh;overflow:auto}
+  .dock .lbl{margin-bottom:4px}
+  .dock .chip{height:22px;font-size:11px}
+  #d-pin{font-size:0}
+  #d-pin:not(:empty)::after{content:"PINNED";font-size:10px}
+  .plist{padding:10px}
+}
+@media(max-height:480px){
+  .dock .crow,.dock .sub,.dock .lbl{display:none}
+  .dock:not(.idle) .wrap{gap:5px;padding-block:6px}
+  .dock pre{max-height:24dvh;padding:7px}
+}
 </style>
 </head>
 <body>
@@ -131,12 +163,12 @@ footer{color:var(--faint);font-size:13px;padding:22px 0 30px}
   <div class="wrap">
     <div class="top">
       <div>
-        <div class="bar0"><img src="a/codex-app.png" alt=""><b>Codex</b><span class="sep">/</span><span>0xCodez</span><span class="sep">/</span><b>astra-3d-studio</b><span class="chip cx"><img src="a/openai-w.svg" alt="">GPT-6.3 Astra</span><span class="chip"><img src="a/openai.svg" alt="">ChatGPT Codex</span><span class="chip"><img src="a/claude.svg" alt="">Fable 5.2 · Opus 5.5</span></div>
+        <div class="bar0"><img src="a/codex-app.png" alt=""><b>Codex</b><span class="sep">/</span><span>0xCodez</span><span class="sep">/</span><b>astra-3d-studio</b><span class="chip cx"><img src="a/openai-w.svg" alt="">GPT-6.3 Astra</span><span class="chip"><img src="a/openai.svg" alt="">ChatGPT Codex</span><span class="chip"><img src="a/claude.svg" alt="">Fable 5.2 · Opus 5.6</span></div>
         <div class="brand">
           <img class="icon" src="a/codex-app.png" alt="Codex">
           <h1>Astra 3D Studio architecture map</h1>
         </div>
-        <p class="meta">Read from <a href="https://github.com/0xCodez/astra-3d-studio">0xCodez/astra-3d-studio</a> at commit 5bcce5b on 2026-12-20. Hover any part to see what it touches and the prompt that drives it.</p>
+        <p class="meta"><a href="../">← Studio</a> · <a href="../atlas/">Shot library</a> · <a href="https://github.com/0xCodez/astra-3d-studio/blob/main/AGENTS.md">Team rules</a> · Select any part to inspect handoffs and copy a task.</p>
       </div>
       <div class="tabs" role="tablist">
         <button role="tab" id="t-map" aria-selected="true">Map</button>
@@ -144,13 +176,13 @@ footer{color:var(--faint);font-size:13px;padding:22px 0 30px}
       </div>
     </div>
     <div class="stats">
-      <div><b>3</b><span>agents</span></div>
-      <div><b>5</b><span>studies</span></div>
+      <div><b>3</b><span>research roles</span></div>
+      <div><b>5</b><span>interactive demos</span></div>
       <div><b>3</b><span>engines</span></div>
-      <div><b>71</b><span>source files</span></div>
-      <div><b>10k</b><span>lines of code</span></div>
+      <div><b>15</b><span>film studies</span></div>
+      <div><b>4</b><span>GLB models</span></div>
       <div><b>3</b><span>passes per frame</span></div>
-      <div><b>50</b><span>tools in the stack</span></div>
+      <div><b>3</b><span>review specialities</span></div>
     </div>
   </div>
 </header>
@@ -159,6 +191,7 @@ footer{color:var(--faint);font-size:13px;padding:22px 0 30px}
   <section id="v-map">
     <div class="panel">
       <div class="legend">
+        <select id="jump" aria-label="Find a part"><option value="">Find a part…</option></select>
         <span><svg width="44" height="10"><path d="M2 5H38" stroke="currentColor" stroke-width="1.3"/><path d="M36 1.5 42 5 36 8.5Z" fill="currentColor"/></svg> imports</span>
         <span><svg width="44" height="10"><path d="M2 5H38" stroke="#4b42ff" stroke-width="1.4" stroke-dasharray="6 4"/><path d="M36 1.5 42 5 36 8.5Z" fill="#4b42ff"/></svg> agent handoff</span>
         <span><svg width="44" height="10"><path d="M2 5H38" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 4"/><path d="M36 1.5 42 5 36 8.5Z" fill="currentColor"/></svg> writes or exports</span>
@@ -185,7 +218,7 @@ footer{color:var(--faint);font-size:13px;padding:22px 0 30px}
     <div class="panel"><div class="plist" id="plist"></div></div>
   </section>
 
-  <footer>Line counts and imports were read from the repository files. Agent roles come from the README and the studio workflow diagram. Prompts quote the repository where it has one (BRIEF.md, START_HERE.md, the Copy brief builder) and are written from its docs elsewhere.</footer>
+  <footer>Prompts are examples for a coordinator with access to the <a href="https://github.com/0xCodez/astra-3d-studio">studio</a>. They follow AGENTS.md. Use the assigned provider only where it is available. If you work alone, identify your own checks. Bar lengths indicate the size of the listed source files.</footer>
 </main>
 
 <div class="tip" id="tip"></div>
@@ -197,10 +230,10 @@ footer{color:var(--faint);font-size:13px;padding:22px 0 30px}
       <div class="sub" id="d-sub"><span>Hover any part of the map to see its studio prompt here. Click a part to pin it, then copy.</span></div>
     </div>
     <div>
-      <div class="lbl">PROMPT FOR CODEX <span id="d-pin"></span></div>
-      <div class="composer"><pre id="d-prompt"></pre><div class="crow"><span class="chip cx"><img src="a/openai-w.svg" alt="">GPT-6.3 Astra</span><span class="chip" id="d-agent"></span><span class="chip"><img src="a/github.svg" alt="">astra-3d-studio</span><span class="chip">Local</span></div></div>
+      <div class="lbl">TASK TO COPY <span id="d-pin"></span></div>
+      <div class="composer"><pre id="d-prompt" tabindex="0"></pre><div class="crow"><span class="chip" id="d-agent"></span><span class="chip"><img src="a/github.svg" alt="">astra-3d-studio</span><span class="chip">Local</span></div></div>
     </div>
-    <button class="copy" id="d-copy">Copy prompt</button>
+    <div class="dock-actions"><button class="copy" id="d-copy">Copy prompt</button><button id="dismiss" aria-label="Close prompt" title="Close prompt">×</button></div>
   </div>
 </div>
 
@@ -208,6 +241,8 @@ footer{color:var(--faint);font-size:13px;padding:22px 0 30px}
 {
 const REPO='https://github.com/0xCodez/astra-3d-studio';
 const G={
+  res:{name:'Research',c:'--res',label:'RESEARCH  /  before modelling'},
+  eyes:{name:'Independent review',c:'--eyes',label:'INDEPENDENT REVIEW  /  one revision'},
   dir:{name:'Direction',c:'--dir',label:'DIRECTION'},
   tpl:{name:'Scene template',c:'--tpl',label:'SCENE TEMPLATE · templates/scene'},
   stu:{name:'Studies',c:'--stu',label:'STUDIES · examples'},
@@ -216,49 +251,38 @@ const G={
   fnd:{name:'Foundations',c:'--fnd',label:'FOUNDATIONS · tools'},
   ag:{name:'Agents',c:'--acc'}
 };
-const X=c=>40+170*c, Y=r=>[50,120,200,300,370,440,510,0,610][r];
+const X=c=>40+170*c, Y=r=>[50,120,323,425,495,565,635,221,741][r];
 
 // id, label, group, col, row, lines|role, three, path, prompt
 const N=[
 ['you','You','dir',0,0,'goal · taste · approval',0,'the person who owns the shot',
-`Goal: a brass tide dial with a blue enamel face and a turning moon.
-Feel: a museum instrument on oiled walnut, warm window key, cool rim light.
-Deliver: a Three.js scene and a GLB, with final, clay and wire passes and a filled QA.md.
-I approve frames, not logs. Send me the hardest camera angle and a phone view.`],
+`Build a brass tide dial with a blue enamel face and a turning moon.
+Set the instrument on oiled walnut with warm window light and a cool rim.
+Deliver a Three.js scene and GLB with final, clay and wire passes and a completed QA.md.
+Show me the hardest camera angle and a phone view for approval.`],
 ['fableB','Fable · brief','dir',1,0,'brief · shot list · animatic',0,'direction agent',
 `You are Fable 5.2, director for Astra 3D Studio.
 Read work/<slug>/BRIEF.md and the original request. Do not write scene code.
-Turn the request into a timed shot list: subject dimensions in metres, framing, the acceptance shot and one move per shot.
-Under "Agree before splitting the work", fix the material slots (brass, bronze, silver, ink, enamel) and the moving pivots (Cradle, Bearing, Rotor).
-Hand the brief and shot list to GPT-6.3 Astra.`],
-['rules','START_HERE.md','dir',2,0,72,0,'START_HERE.md · studio rules',
-`Rules the studio follows (every agent reads these first):
-- Build in code: geometry, procedural materials, light, motion and sound. Do not use generated images or downloaded art.
-- Keep scenes deterministic: one time value always gives the same frame.
-- Check three passes, a phone-size view and the hardest camera angle before calling a scene done.
-- Run npm test and npm run check before you publish.`],
-['builder','studio/main.js','dir',3,0,268,0,'studio/main.js · Copy brief builder',
-`You are working in the Astra 3D Studio repository (${REPO}).
-
-Scene: A brass tide dial with a blue enamel face and a turning moon
-Build in: Three.js
-
-1. Run \`npm ci\`, then \`npm run brief -- "A brass tide dial with a blue enamel face and a turning moon"\`. It creates \`work/<slug>/\` from the scene template with a calibration gyroscope.
-2. Replace the calibration object with the requested subject. Keep \`?t=\`, \`?pass=final|clay|wire\` and \`window.__frameReady\` working.
-3. Agree on dimensions in metres, material slot names and moving pivots before splitting work between agents.
-4. Build everything in code: geometry, materials and light. Do not use generated images or downloaded art.
-5. Inspect real frames: three passes, a narrow phone view and the hardest camera angle. Fix the biggest mismatch and repeat.
-6. Record measurements and visual judgements separately in \`QA.md\`, then list what you would still improve.`],
-['landing','index.html','dir',4,0,292,0,'index.html + studio/style.css · landing page',
+Turn the request into a timed shot list with dimensions in metres, framing, the approval view and a move for each shot.
+Record the actual material slots and moving pivots under "Agree before splitting the work". Replace the calibration names.
+Find and inspect real photographs and motion online for the join, scale and action. Respect network restrictions. Hand the shot list to GPT-6.3 Astra and request the relevant research cards before modelling.`],
+['rules','AGENTS.md','dir',2,0,35,0,'AGENTS.md · studio rules',
+`Start with the user’s chosen subject, camera and style. Read AGENTS.md and START_HERE.md. Pick up to three studies and open the examples. Every artist and reviewer searches for real details, subject to privacy and network restrictions.
+Build in code. Use a single clock. Verify the contact, silhouette, material and response in motion. Obtain approval for spending and publication.`],
+['builder','New brief','dir',3,0,38,0,'studio/instruction.js · Copy brief builder',
+`Use New brief on the studio page. Describe one action in English, then select Three.js, Blender or Unreal.
+Open the suggested studies. Keep the real reference search separate from the scene text.
+Copy the instruction to a coding agent with repository access. The form works locally and does not run a model.`],
+['landing','index.html','dir',4,0,414,0,'index.html + studio/style.css · landing page',
 `Add the new study to the landing page.
 In index.html, add a card for work/<slug> with the final, clay and wire stills from gallery/<slug>/, an Open in 3D link and one sentence on what to look at first.
 Keep the Final / Clay / Wireframe switch, the New brief button and 44 px touch targets. Check a 360 px phone width.`],
-['readme','README stack','dir',1,1,178,0,'README.md · The 50-Tool Stack',
+['readme','README stack','dir',1,1,232,0,'README.md · The 50-Tool Stack',
 `Pick tools from the 50-Tool Stack only when the brief needs them.
 Name the job first: glTF Transform to prune the GLB, meshoptimizer to simplify, OpenColorIO to keep colour consistent from render to edit, FFmpeg to encode the master.
 Check the tool's license line in the README before it ships, and log it in QA.md.
 Research-only entries such as Hunyuan3D-2 or Gaussian Splatting never go into a study.`],
-['docs','docs/*.md','dir',2,1,614,0,'docs/ · build notes for every study',
+['docs','docs/*.md','dir',2,1,639,0,'docs/ · build notes for every study',
 `Write docs/<slug>.md in the house format:
 1. One paragraph that tells the reader where to look first.
 2. Try the controls.
@@ -269,21 +293,48 @@ Research-only entries such as Hunyuan3D-2 or Gaussian Splatting never go into a 
 `Walk through one moving object in Highwater the way docs/highwater.md does.
 Start with the silhouette, find a surface that catches the light, then pick one moving part whose behaviour you can predict.
 For the stop, give a view link, a change to try and a way to catch a mistake (for example: the red clock hand must sweep a quarter turn clockwise on both faces in 15 seconds).`],
-['opus','Opus 5.5','dir',6,1,'rigs · Blender · Unreal · pipeline',0,'specialist agent',
-`You are Opus 5.5, on call for GPT-6.3 Astra.
-Take one specialist task at a time: a Blender rig or scene, an Unreal sequence or a pipeline tool.
-Work only in the files Astra names (adapters/blender/ or adapters/unreal/).
-Keep millimetre dimensions, the floor pivot and the material slot names from BRIEF.md.
-Return the asset or code, its measurements.json and a two-line note on how to integrate it.`],
-['astra','GPT-6.3 Astra','ag',2,2,'production lead · scene · light · motion · sound',0,'production lead agent',
-`You are GPT-6.3 Astra, production lead of Astra 3D Studio.
-Read the rules in START_HERE.md, then work/<slug>/BRIEF.md and Fable's shot list.
-Agree dimensions, material slots and pivot names before you split the work. You own integration: BRIEF.md, main.js, stage.js, index.html and style.css.
-Build the scene, direct the camera, light and animate the shot, mix the sound and export.
-Send rigs, heavy Blender work and Unreal to Opus 5.5.
-Render final, clay and wire at fixed time codes, send them to Fable 5.2 for a blind review, and fix the biggest mismatch first.`],
+['opus','Opus 5.6','dir',4,1,'rigs · imports · tools',0,'specialist agent',
+`You are Opus 5.6, on call for GPT-6.3 Astra.
+Take one technical task at a time. Handle weights, rigs, caches, asset conversion, Unreal editor integration or a pipeline tool.
+Keep the approved form, camera, material and animation. Send any visible design decision back to Astra. Return the files, verification and integration notes.`],
 
-['brief','BRIEF.md','tpl',0,3,29,0,'templates/scene/BRIEF.md',
+['atlasindex','Shot library','res',0,7,'15 film studies',0,'studio/atlas/index.json · atlas/',
+`Run npm run study -- "boat, wet planks and a wake". Open one to three studies. Compare the early and finished silhouette, name the cause of the difference and choose an acceptance test. Preserve the new subject and its style.`],
+['scout','References','res',1,7,'reference-scout',0,'.claude/agents/reference-scout.md',
+`Search the web using generic terms for the real material, joint and action. Open one wide view, one close-up and the relevant video segment. Record URL, time, what is visible, an uncertainty and a test. Keep private assets and prompts local. Label inaccessible sources as gaps.`],
+['phys','Physics','res',2,7,'Opus 5.6 · motion',0,'.claude/agents/physics-researcher.md',
+`Trace each moving object and changing material from force to contact, response and settling. Open real footage, record units and timing, and distinguish observation from calculation and artistic choices. Give Astra the contact frame and a test for drift, energy, light and sound.`],
+['costume','Character','res',3,7,'Opus 5.6 · costume',0,'.claude/agents/character-researcher.md',
+`For people and costume open references for the pose, reach, garment construction, hairstyle and prop grip. Note load paths, cloth anchors, free edges and changes during motion. Pass a silhouette and contact test to Astra. Flag missing views.`],
+['evidence','REFERENCES.md','res',4,7,24,0,'templates/scene/REFERENCES.md',
+`Combine the reference, physics and character findings. Keep the source and timestamp next to a visible observation, a proposed change, its owner and a frame where the result could fail. Label assumptions explicitly.`],
+['decisions','DECISIONS.md','res',5,7,8,0,'templates/scene/DECISIONS.md',
+`Keep user approvals, proposed solutions and tests separate. Record the chosen frame, camera and module actually loaded. Fix scale, focus and contact before multiplying surface details.`],
+['observe','npm run observe','res',6,7,78,0,'tools/observe.mjs',
+`Sample a local file you may inspect. For the included practice clip run npm run observe -- coast wash PHY-wave-01 studio/atlas/clips/breaker.mp4 local 0 4
+Read all twelve samples in order. Verify the motion in playback before describing timing. A created sheet alone proves no observation.`],
+['guide','LLM handbook','res',7,7,'PDF · text · code',0,'llms.txt · studio/atlas/Astra-Field-Guide.pdf',
+`For a chat with file access, attach the field guide or llms.txt. For a smaller illustrated set use npm run study -- --id skiff,stroke --out crossing --pdf. Open Studio.pdf. State which files and frames you could verify.`],
+
+['form','Form','eyes',5,0,'form-reviewer',0,'.claude/agents/form-reviewer.md',
+`Open the submitted camera views blind. Look up a real structural analogue. Compare the black silhouette at 180 px, joints in clay, actual support and part scale in the difficult angle. Report the strongest mismatch by frame and crop with one retest. Return findings without editing the scene.`],
+['world','World','eyes',6,0,'world-reviewer',0,'.claude/agents/world-reviewer.md',
+`Open real examples of the surface in comparable light. Compare material scale, weathering, terrain, water and the reaction near a contact. Identify a repeated pattern or impossible highlight at delivery scale. Report frame, location, evidence and a retest to the coordinator.`],
+['motioneye','Motion','eyes',7,0,'motion-reviewer',0,'.claude/agents/motion-reviewer.md',
+`Use a fresh context. Find and open a real action sequence. Play the delivered clip at speed with and without sound. Check first contact, peak, recovery, timing, camera and loop continuity. Report observed failures by timecode, including coverage gaps.`],
+['reviewdoc','Review plan','eyes',5,1,34,0,'studio/review.md',
+`Give fresh reviewers the same approved brief and candidate revision. Keep implementation notes and earlier verdicts out of their contexts. Have form, world and motion return observations independently. Do not mark a self-check as independent.`],
+['report','Review report','eyes',6,1,16,0,'studio/review-template.md',
+`Combine independent findings into one report for the revision. Distinguish measurements, visual checks, hypotheses and untested areas. Include priority, timecode, effect, ownership and the exact retest.`],
+['credits','CREDITS.md','eyes',7,1,3,0,'templates/scene/CREDITS.md',
+`Credit the actual tools, original models, data, sounds and any reusable assets. Separate reference links from distributed files. Check publication permission before releasing extracts.`],
+
+['astra','GPT-6.3 Astra Persistent','ag',2,2,'all visible models · materials · motion · sound · assembly',0,'studio/astra-task.md · lead modeller',
+`Read AGENTS.md, the brief, the selected shots and REFERENCES.md. Verify the necessary physics and character research. Open your own real close-ups.
+Own every visible model, including complex Blender geometry, costumes and environment. Split distinct parts only between Astra authors. Give Opus 5.6 bounded technical tasks.
+Lock the camera and check silhouettes at 360 px. Build light, animation and sound from shared events. Capture final, clay and wire, a close-up and playback. Send the same revision to independent reviewers and correct the most visible failure first.`],
+
+['brief','BRIEF.md','tpl',0,3,35,0,'templates/scene/BRIEF.md',
 `Read \`work/tide-dial/BRIEF.md\`. Replace the calibration gyroscope with the requested tide dial. Agree on dimensions, material slots and pivot names before splitting the work. Keep time-based capture and controls working. Check three passes and a narrow phone view. Record evidence in \`work/tide-dial/QA.md\`.`],
 ['main','main.js','tpl',1,3,100,0,'templates/scene/main.js · Lead',
 `Lead: integrate the subject, replace sample labels and preserve playback, scale and the capture URL.
@@ -304,7 +355,7 @@ Change one roughness at a time with the camera, light and seed fixed, and compar
 ['lighting','lighting.js','tpl',1,5,89,1,'templates/scene/lighting.js · Light',
 `Light owner: lightScene({ scene, renderer, camera }) adds the room and key, sets exposure and returns { target, eye, fov }.
 Vectors are in metres, vertical FOV in degrees. Adjust the table contact radius to the new foot.
-The hero should have no pixel with all three channels at or above 250.`],
+Check the brightest material in motion. Preserve highlight structure and inspect the exposure measurements before accepting a frame.`],
 ['motion','motion.js','tpl',0,6,10,0,'templates/scene/motion.js · Motion',
 `Motion owner: export DURATION in seconds and pose(subject, seconds).
 Start with pivots Cradle, Bearing and Rotor.
@@ -319,7 +370,7 @@ Then check the integrated passes by eye and list visual issues separately in QA.
 Add Day and Dusk rooms, a pull chain (click or Space) and a Bronze roughness slider.
 Change one variable: same 1200 × 1000 camera, light, exposure and seed 1931, roughness 0.14 against 0.68.
 Capture at /examples/light/?ui=0&t=0&seed=1931 and wait for window.__frameReady.`],
-['physics','physics · bell','stu',3,3,1089,1,'examples/physics · Three.js + Web Audio',
+['physics','physics · bell','stu',3,3,1206,1,'examples/physics · Three.js + Web Audio',
 `Build a physics and sound study like the Valley Station bell: a 220 mm brass bell with a coupled shell and clapper.
 Implicit midpoint step at 480 Hz, restitution 0.38, cord tension capped at 48 N.
 Contacts above 0.06 m/s excite ten decaying Web Audio partials. No sound before a gesture.
@@ -329,10 +380,18 @@ Prove it: identical poses and contacts at 30, 60 and 144 Hz in node --test.`],
 Embroider in material coordinates: a 1024 × 2048 single-channel texture with an edge bevel.
 Wind runs from calm to a strong gust on a 12-second loop that matches at t = 0 and t = 12.
 There is no fabric solver. Say so in the doc.`],
-['inspection','inspection','stu',3,4,824,1,'examples/inspection · GLB viewer',
+['inspection','inspection','stu',3,4,872,1,'examples/inspection · GLB viewer',
 `Load one GLB at a time with GLTFLoader and light it with coloured reflection panels, a shadow map and soft contact shading.
-Offer Lens and Hall, Detail, Pick a material (base colour, Metal, Rough, IOR) and Final / Clay / Wire.
-Wait for window.__frameReady. t samples a 16-second camera path; ?model=hall keeps the camera inside the walls.`],
+Offer Lens, Hall, Atlas and Skiff, Detail, Pick a material (base colour, Metal, Rough, IOR) and Final / Clay / Wire.
+Wait for window.__frameReady. Use t to sample a 16-second camera path. Choose ?model=hall to keep the camera inside the walls.`],
+['atlasglb','atlas.glb','stu',2,5,'268,260 tris · 28 PBR',0,'studio/atlas/models/atlas.glb',
+`Open examples/inspection/?model=atlas. Read the chisel nose, recessed bridge and clearance beneath the pods in clay. Compare against the first bubble canopy in the film study. The GLB carries static geometry and simplified materials.`],
+['skiffglb','skiff.glb','stu',3,5,'99,806 tris · 4 PBR',0,'studio/atlas/models/skiff.glb',
+`Open examples/inspection/?model=skiff. Orbit above the hull, trace a plank and locate the seat supports. Test the intended waterline separately under the load of crew and cargo.`],
+['modeltool','npm run models','stu',2,6,41,0,'tools/models.mjs',
+`Run npm run models. Open renders/studies/models.html locally. Verify all four models in Final, Clay and Wire with network access disabled.`],
+['researchdoc','Research cards','stu',3,6,39,0,'studio/research.md',
+`Choose a specific real detail and record the source, timestamp, visible behaviour, hypothesis, change and acceptance check in the project references. Transfer the verified findings to Astra before the relevant work.`],
 ['meridian','meridian.glb','stu',4,5,'5.9 MB · 219,444 tris',0,'examples/inspection/meridian.glb · from Blender',
 `Meridian No. 7: 73 meshes, 16 materials, 219,444 triangles, 99.681 × 92 × 147 mm, metres and Y up, near-floor pivot.
 Re-export it with adapters/blender/study.py --publish into a new folder, then confirm that Blender reimport and Three.js agree on the dimensions and that the glass keeps its transmission.`],
@@ -382,60 +441,66 @@ Check it without the editor: python3 -B -m unittest discover -s adapters/unreal/
 `You are Fable 5.2, reviewer.
 Review frames blind: open final.png, clay.png and wire.png at the same time code without reading the code or the logs.
 Send Astra notes by timecode: what you see, where, and the one mismatch with BRIEF.md that matters most.
-Approve only when the hardest angle and the phone view hold.`],
+Inspect actual online analogues for the difficult detail. Review form, world and motion findings after your blind pass. Give one verdict with retests. Stop after three rounds and state any unresolved gaps.`],
 ['capture','npm run render','rev',8,1,110,0,'tools/capture.mjs',
 `npm run render -- work/tide-dial --out ../tide-dial-proof --time 0
 
 Writes final, clay and wire at the same time code plus measurements.json (PNG SHA-256, backend, camera, luma percentiles).
 Rejects blank or duplicate passes, a changed camera and a failed __sceneQA. Set ASTRA_CPU=1 for SwiftShader, and render twice to compare hashes.`],
-['smoke','test:browser','rev',8,2,185,0,'tools/smoke.mjs',
+['smoke','test:browser','rev',8,2,187,0,'tools/smoke.mjs',
 `npm run test:browser
 
-Headless smoke test of the page and every study on a 768 × 432 desktop and a 360 × 640 phone: load, press the controls, wait for __frameReady, check that frames change and that the GLBs the browser received match the checked-in exports.`],
-['check','npm run check','rev',8,3,118,0,'tools/check.mjs',
+Check the brief builder, print export, shot library, comparisons and interactive map on desktop and phone. Exercise controls on each live demo, wait for __frameReady and compare frames. Verify the four GLBs received by the browser against their checked-in meshes and materials.`],
+['check','npm run check','rev',8,3,126,0,'tools/check.mjs',
 `npm run check
 
 Required files, gallery images, GLBs, links, and no local paths or secrets. Fix every failure before you publish. Never edit the check to make it pass.`],
-['tests','npm test','rev',8,4,961,0,'tests/*.test.mjs · adapters/unreal/tests',
+['tests','npm test','rev',8,4,1095,0,'tests/*.test.mjs · adapters/unreal/tests',
 `npm test
 
-Unit tests for the brief, capture and repository checks, plus the nine bell mechanics tests. No browser or server needed.
-For Unreal: python3 -B -m unittest discover -s adapters/unreal/tests`],
-['qamd','QA.md','rev',8,5,20,0,'templates/scene/QA.md · evidence',
+Run tests for the brief, film studies, capture, bell mechanics and repository checks. These run without a browser or server.
+Check the Unreal plan with python3 -B -m unittest discover -s adapters/unreal/tests`],
+['qamd','QA.md','rev',8,5,30,0,'templates/scene/QA.md · evidence',
 `Fill in QA.md for the shot:
 Measured: size in mm, triangles, floor offset, ms per step, hashes from measurements.json.
 Judged by eye: exposure, composition, the hardest angle, the phone view.
 Keep the two apart, then list what you would still improve. Keep the review pending until the requested subject has replaced the calibration object.`],
-['smokem','smoke-models.mjs','rev',8,6,86,1,'tools/smoke-models.mjs',
+['smokem','smoke-models.mjs','rev',8,6,107,1,'tools/smoke-models.mjs',
 `Compare the inspector with the GLB the browser actually received: same bytes as the checked-in export, glTF version 2, and the expected mesh and triangle counts (the gallery reuses 11 geometries across 124 instances).`],
 
-['cli','studio.mjs','fnd',0,8,52,0,'tools/studio.mjs · npm run studio',
+['cli','studio.mjs','fnd',0,8,53,0,'tools/studio.mjs · npm run studio',
 `npm run brief -- "A tide clock for a harbour café with a salt-worn rim and a working winding key" --slug tide-clock
 
 The local CLI behind npm run doctor and npm run brief. It runs no language model.`],
-['bproject','brief-project.mjs','fnd',1,8,121,0,'tools/brief-project.mjs',
-`Copy templates/scene/ into a new work/<slug>/, fill __SLUG__ and __IDEA__ and write BRIEF.md last.
-Slugs: up to 48 lowercase ASCII letters or digits. Accents are folded and Cyrillic is transliterated. An existing folder is never overwritten.`],
+['bproject','brief-project.mjs','fnd',1,8,134,0,'tools/brief-project.mjs',
+`Copy the approved files from templates/scene/ into a fresh work/<slug>/ folder. Fill __SLUG__, __STUDIES__ and __IDEA__ and write BRIEF.md last. Keep the request literal.
+Use up to 48 lowercase ASCII letters, digits and dashes. Respect existing folders.`],
 ['doctor','brief-doctor.mjs','fnd',2,8,172,0,'tools/brief-doctor.mjs · npm run doctor',
 `npm run doctor
 node tools/studio.mjs doctor --json
 
 Checks Node, npm, Three.js and Vite. Reports Playwright and Chrome for capture, and Blender and the Unreal bridge as optional. Starts no GUI, installs nothing and prints no machine paths.`],
 ['copts','capture-options.mjs','fnd',3,8,136,0,'tools/capture-options.mjs',
-`--width and --height up to 8192 inside each scene's pixel budget, --view full | detail | foot | cutaway | loops, --time ≥ 0, --model lens | hall for the inspector only, and --out must be a new directory.`],
+`--width and --height up to 8192 inside each scene's pixel budget, --view full | detail | foot | cutaway | loops, --time ≥ 0, --model lens | hall | atlas | skiff for the inspector only, and --out must be a new directory.`],
 ['cframe','capture-frame.mjs','fnd',4,8,104,0,'tools/capture-frame.mjs',
 `Installed before the first Three.js import: record the last perspective scene draw (camera, vertical FOV, draw calls, primitives), wait for window.__frameReady and measure the visible pixels.`],
 ['cbrowser','capture-browser.mjs','fnd',5,8,16,0,'tools/capture-browser.mjs',
 `Find a browser: ASTRA_CHROME first, then an installed Chrome, then Playwright's headless shell. ASTRA_CPU=1 selects SwiftShader. Always use a fresh profile.`],
 ['cverify','capture-verify.mjs','fnd',6,8,31,0,'tools/capture-verify.mjs',
 `Reject a missing ready frame, a wrong PNG size, an empty or flat frame, a non-finite camera and a failed __sceneQA. Never stretch a smaller frame.`],
-['cassets','check-assets.mjs','fnd',7,8,116,0,'tools/check-assets.mjs',
+['cassets','check-assets.mjs','fnd',7,8,118,0,'tools/check-assets.mjs',
 `Keep gallery counts in sync with the docs: blender, flags, highwater, light, physics and unreal frames, each a valid JPEG. Check the GLB containers and their embedded buffers.`],
-['clinks','check-links.mjs','fnd',8,8,117,0,'tools/check-links.mjs',
+['clinks','check-links.mjs','fnd',8,8,123,0,'tools/check-links.mjs',
 `Every relative link in the Markdown and HTML must resolve. Only literal destinations are read: never load application modules, run sample code or follow a URL on the network.`],
 ];
-const LOGO={astra:'openai-w',fableB:'claude',fableR:'claude',opus:'claude',builder:'codex-app',landing:'vite',rules:'github',readme:'github',docs:'github',highwater:'three',light:'three',physics:'three',flags:'three',inspection:'three',meridian:'gltf',gallery:'gltf',study:'blender',bench:'blender',instrument:'blender',finishes:'blender',turning:'blender',bridge:'unreal',ugallery:'unreal',materialize:'unreal',interchange:'unreal',tests:'node',capture:'node',smoke:'node',check:'node',cli:'node',smokem:'gltf'};
-const AGENT={fableB:['claude','Fable 5.2'],fableR:['claude','Fable 5.2'],opus:['claude','Opus 5.5'],study:['claude','Opus 5.5 · Blender'],bench:['claude','Opus 5.5 · Blender'],instrument:['claude','Opus 5.5 · Blender'],finishes:['claude','Opus 5.5 · Blender'],turning:['claude','Opus 5.5 · Blender'],bridge:['claude','Opus 5.5 · Unreal'],ugallery:['claude','Opus 5.5 · Unreal'],materialize:['claude','Opus 5.5 · Unreal'],interchange:['claude','Opus 5.5 · Unreal']};
+const LOGO={atlasindex:'github',scout:'codex-app',phys:'claude',costume:'claude',evidence:'github',decisions:'github',observe:'node',guide:'github',form:'codex-app',world:'codex-app',motioneye:'codex-app',atlasglb:'gltf',skiffglb:'gltf',modeltool:'node',astra:'openai-w',fableB:'claude',fableR:'claude',opus:'claude',builder:'codex-app',landing:'vite',rules:'github',readme:'github',docs:'github',highwater:'three',light:'three',physics:'three',flags:'three',inspection:'three',meridian:'gltf',gallery:'gltf',study:'blender',bench:'blender',instrument:'blender',finishes:'blender',turning:'blender',bridge:'unreal',ugallery:'unreal',materialize:'unreal',interchange:'unreal',tests:'node',capture:'node',smoke:'node',check:'node',cli:'node',smokem:'gltf'};
+const AGENT={
+  fableB:['claude','Fable 5.2'],fableR:['claude','Fable 5.2'],
+  phys:['claude','Opus 5.6 · Physics'],costume:['claude','Opus 5.6 · Character'],
+  opus:['claude','Opus 5.6 · Technical'],scout:['codex-app','Reference scout'],
+  form:['codex-app','Form review'],world:['codex-app','World review'],motioneye:['codex-app','Motion review'],
+  ...Object.fromEntries(['bridge','ugallery','materialize','interchange'].map(id=>[id,['claude','Opus 5.6 · Unreal']])),
+};
 const asset=k=>'a/'+k+(k==='codex-app'?'.png':'.svg');
 const lg=id=>LOGO[id]?'<img data-a="'+LOGO[id]+'" alt="">':'';
 const fill=root=>root.querySelectorAll('img[data-a]').forEach(i=>{i.src=asset(i.dataset.a);i.removeAttribute('data-a')});
@@ -447,18 +512,43 @@ N.forEach(([id,label,g,c,r,v,three,path,prompt])=>{
   nodes[id]=n;
 });
 const E=[
+['atlasindex','builder','h','up to three studies matching the subject'],
+['atlasindex','guide','b','prints shareable study notes'],
+['fableB','scout','h','brief and real details to inspect'],
+['scout','phys','h','motion and material references'],
+['scout','costume','h','poses, props and clothing where relevant'],
+['scout','evidence','h','opened sources and gaps'],
+['phys','evidence','h','forces, units, timings and tests'],
+['costume','evidence','h','anatomy, cut, loads and contacts'],
+['observe','evidence','h','local samples for inspection'],
+['evidence','decisions','h','links observations to tests'],
+['evidence','astra','h','research before modelling'],
+['decisions','astra','h','approved view, version and constraints'],
+['astra','reviewdoc','h','one revision for independent critique'],
+['reviewdoc','form','h','silhouette and function'],
+['reviewdoc','world','h','surface and environment'],
+['reviewdoc','motioneye','h','motion and sound'],
+['form','report','h','construction findings'],
+['world','report','h','environment findings'],
+['motioneye','report','h','playback findings'],
+['report','fableR','h','consolidated notes after the blind pass'],
+['credits','qamd','h','rights and asset scope'],
+['inspection','atlasglb','i','teaching export with simplified materials'],
+['inspection','skiffglb','i','teaching export of the unloaded hull'],
+['modeltool','inspection','b','bundles an offline copy of the viewer'],
+['researchdoc','evidence','h','record format for the project'],
 ['you','fableB','h','goal, taste and the acceptance shot'],
 ['fableB','astra','h','brief and timed shot list'],
 ['rules','astra','h','every agent reads the studio rules first'],
 ['builder','astra','h','Copy brief: the instruction you paste into the agent'],
 ['landing','builder','i','index.html loads studio/main.js'],
-['opus','astra','h','on call: rigs, heavy Blender, Unreal, pipeline tools'],
+['opus','astra','h','rigging, imports and pipeline tools'],
 ['astra','brief','h','reads and completes BRIEF.md'],
 ['astra','main','h','integrates the subject in the lead files'],
 ['astra','fableR','h','final, clay and wire frames at fixed time codes'],
 ['fableR','astra','h','notes by timecode'],
 ['fableR','you','h','delivery: a game, a GLB, a loop or a cinematic to approve'],
-['opus','study','h','Blender scenes and rigs'],
+['astra','study','h','Blender geometry and art direction'],
 ['opus','bridge','h','Unreal maps and sequences'],
 ['main','stage','i','renderer, camera, OrbitControls'],
 ['main','geometry','i','createSubject(materials)'],
@@ -501,14 +591,14 @@ const E=[
 ['tests','bproject','i','brief.test.mjs'],
 ['tests','copts','i','capture.test.mjs'],
 ];
-const W=1580,H=720,NS='http://www.w3.org/2000/svg';
+const W=1580,H=859,NS='http://www.w3.org/2000/svg';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const col=g=>`var(${G[g].c})`;
 const fmt=v=>v>=1000?(v/1000).toFixed(1).replace('.0','')+'k':String(v);
 
 // group boxes
 let html='';
-for(const g of ['dir','tpl','stu','eng','rev','fnd']){
+for(const g of ['dir','res','tpl','stu','eng','eyes','rev','fnd']){
   const ns=Object.values(nodes).filter(n=>n.g===g);
   const x0=Math.min(...ns.map(n=>n.x))-9,y0=Math.min(...ns.map(n=>n.y))-30;
   const x1=Math.max(...ns.map(n=>n.x+n.w))+9,y1=Math.max(...ns.map(n=>n.y+n.h))+10;
@@ -519,12 +609,12 @@ html+=`<svg class="edges" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><de
 const maxL=1400;
 for(const n of Object.values(nodes)){
   const c=n.g==='ag'?'var(--acc)':col(n.g);
-  const ag=['you','fableB','fableR','opus','astra'].includes(n.id);
+  const ag=['you','fableB','fableR','opus','astra','scout','phys','costume','form','world','motioneye'].includes(n.id);
   const inner=n.role!=null?`<span class="role">${esc(n.role)}</span>`:`<span class="bar"><i style="--w:${Math.max(3,Math.sqrt(n.lines/maxL)*100).toFixed(0)}%"></i>${fmt(n.lines)}</span>`;
   html+=`<button class="n${ag?' ag':''}${n.id==='astra'?' astra':''}" id="n-${n.id}" data-id="${n.id}" style="--c:${c};left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px" aria-label="${esc(n.label)}: show prompt"><b>${lg(n.id)}<span style="overflow:hidden;text-overflow:ellipsis">${esc(n.label)}</span></b>${inner}${n.three?'<span class="dot" title="imports three"></span>':''}</button>`;
 }
 const fb=nodes.cli;
-html+=`<div class="three" style="left:${G.fnd.box[0]}px;top:${G.fnd.box[3]+12}px;width:${G.fnd.box[2]-G.fnd.box[0]}px;height:30px"><span><img src="a/three.svg" alt=""><b>three 0.187.0</b></span><span>imported by 24 files</span><span><img src="a/vite.svg" alt="">Vite 8.4.3</span><span><img src="a/node.svg" alt="">Node 22.12+</span><span><img src="a/python.svg" alt="">Python 3.9+</span><span>Playwright 1.66.0</span><span><img src="a/blender.svg" alt="">Blender 4.5 LTS+</span><span><img src="a/unreal.svg" alt="">Unreal Engine 5</span></div>`;
+html+=`<div class="three" style="left:${G.fnd.box[0]}px;top:${G.fnd.box[3]+12}px;width:${G.fnd.box[2]-G.fnd.box[0]}px;height:30px"><span><img src="a/three.svg" alt=""><b>three 0.187.0</b></span><span>WebGL 2</span><span><img src="a/vite.svg" alt="">Vite 8.4.3</span><span><img src="a/node.svg" alt="">Node 22.12+</span><span><img src="a/python.svg" alt="">Python 3.9+</span><span>Playwright 1.66.0</span><span><img src="a/blender.svg" alt="">Blender 4.5 LTS+</span><span><img src="a/unreal.svg" alt="">Unreal Engine 5</span></div>`;
 const stage=document.getElementById('stage');
 stage.style.width=W+'px';stage.style.height=H+'px';
 stage.innerHTML=html;fill(stage);
@@ -547,7 +637,7 @@ function route(a,b){
   const down=b.y>a.y;
   const lane=down?b.y-9-Math.min(8,bump(lanes,'d'+b.y)):b.y+b.h+10+bump(lanes,'u'+b.y);
   const sy=down?a.y+a.h:a.y, ty=down?b.y:b.y+b.h;
-  const adj=wideA||(down?b.r===a.r+1:b.r===a.r-1);
+  const adj=Math.abs(a.y-b.y)<=110;
   if(adj||(Math.abs(sx0-ex)<2&&!between(a,b))){
     if(Math.abs(sx0-ex)<2)return `M${sx0} ${sy}V${ty}`;
     return `M${sx0} ${sy}V${lane}H${ex}V${ty}`;
@@ -570,7 +660,7 @@ const box=document.getElementById('box');
 const sizer=document.createElement('div');
 stage.before(sizer);sizer.append(stage);
 function fit(){
-  const s=Math.max(.6,Math.min(1,(box.clientWidth-24)/W));
+  const s=Math.max(box.clientWidth < 650 ? .97 : .74,Math.min(1,(box.clientWidth-24)/W));
   stage.style.transform=`scale(${s})`;
   sizer.style.width=W*s+'px';sizer.style.height=H*s+'px';
 }
@@ -599,16 +689,38 @@ function show(id){
   const ag=AGENT[id]||['codex-app','Codex · Astra lead'];const da=document.getElementById('d-agent');da.innerHTML='<img data-a="'+ag[0]+'" alt="">'+esc(ag[1]);fill(da);
   const ins=E.filter(e=>e[1]===id).length,outs=E.filter(e=>e[0]===id).length;
   dS.innerHTML=`<span>${esc(n.path)}</span><span>${esc(G[n.g].name)} · ${n.role!=null?esc(n.role):fmt(n.lines)+' lines'}</span><span>${outs} out · ${ins} in</span>`;
-  dP.textContent=n.prompt;dock.classList.remove('idle');
+  dP.textContent=n.prompt;dP.scrollTop=0;dock.classList.remove('idle');
   dPin.textContent=pinned===id?'· PINNED (Esc to release)':'';
 }
+const jump=document.getElementById('jump');
+for(const [key,group] of Object.entries(G)){
+  const options=document.createElement('optgroup');
+  options.label=group.name;
+  for(const n of N.filter(row=>row[2]===key))options.append(new Option(n[1],n[0]));
+  jump.append(options);
+}
 function enter(id){light([id],id);show(id);dock.classList.remove('idle')}
-function leave(){if(pinned)enter(pinned);else{clear();}}
-stage.addEventListener('mouseover',e=>{const b=e.target.closest('.n');if(b)enter(b.dataset.id)});
-stage.addEventListener('mouseout',e=>{const b=e.target.closest('.n');if(b&&!b.contains(e.relatedTarget))leave()});
-stage.addEventListener('focusin',e=>{const b=e.target.closest('.n');if(b)enter(b.dataset.id)});
-stage.addEventListener('click',e=>{const b=e.target.closest('.n');if(!b)return;const id=b.dataset.id;pinned=pinned===id?null:id;enter(id);if(!pinned)show(id)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&pinned){pinned=null;clear();dPin.textContent=''}});
+function leave(){if(pinned)enter(pinned);else{clear()}}
+function dismiss(){
+  pinned=null;clear();dPin.textContent='';jump.value='';
+  dock.classList.add('idle');
+  dT.textContent='Studio prompt';dS.textContent='Select a part to see its task and handoffs.';
+  document.getElementById('d-logo').src=asset('codex-app');
+}
+function pin(id){
+  if(!id){dismiss();return}
+  pinned=id;jump.value=id;enter(id);
+}
+jump.addEventListener('change',()=>{
+  pin(jump.value);
+  if(pinned)document.getElementById('n-'+pinned).scrollIntoView({block:'center',inline:'center'});
+});
+document.getElementById('dismiss').addEventListener('click',dismiss);
+stage.addEventListener('mouseover',e=>{const b=e.target.closest('.n');if(b&&!pinned)enter(b.dataset.id)});
+stage.addEventListener('mouseout',e=>{const b=e.target.closest('.n');if(b&&!b.contains(e.relatedTarget)&&!pinned)leave()});
+stage.addEventListener('focusin',e=>{const b=e.target.closest('.n');if(b&&!pinned)enter(b.dataset.id)});
+stage.addEventListener('click',e=>{const b=e.target.closest('.n');if(b)pin(pinned===b.dataset.id?null:b.dataset.id)});
+addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});
 
 // edge tips
 const tip=document.getElementById('tip');
@@ -636,32 +748,37 @@ const dc=document.getElementById('d-copy');
 dc.addEventListener('click',()=>copy(dP.textContent,dc,'Copy prompt'));
 
 // groups panel
-const gs=['dir','tpl','stu','eng','rev','fnd'].map(g=>{const ns=Object.values(nodes).filter(n=>n.g===g);return{g,count:ns.length,lines:ns.reduce((s,n)=>s+(n.lines||0),0),ids:ns.map(n=>n.id)}});
+const gs=['dir','res','tpl','stu','eng','eyes','rev','fnd'].map(g=>{const ns=Object.values(nodes).filter(n=>n.g===g);return{g,count:ns.length,lines:ns.reduce((s,n)=>s+(n.lines||0),0),ids:ns.map(n=>n.id)}});
 const gm=Math.max(...gs.map(x=>x.lines));
 document.getElementById('groups').innerHTML=gs.map(x=>`<div class="g" data-g="${x.g}" style="--c:${col(x.g)};--w:${(x.lines/gm*100).toFixed(1)}%"><span><i></i>${esc(G[x.g].name)} <small>${x.count}</small></span><div class="b"></div><em>${fmt(x.lines)}</em></div>`).join('');
-document.getElementById('groups').addEventListener('mouseover',e=>{const r=e.target.closest('.g');if(r)light(gs.find(x=>x.g===r.dataset.g).ids)});
+document.getElementById('groups').addEventListener('mouseover',e=>{const r=e.target.closest('.g');if(r&&!pinned)light(gs.find(x=>x.g===r.dataset.g).ids)});
 document.getElementById('groups').addEventListener('mouseleave',leave);
 
 // steps
 const S=[
 ['Write the brief','npm run brief -- "A brass tide dial…" --slug tide-dial',['you','cli','bproject','brief']],
 ['Direct the shot','Fable 5.2 fixes dimensions, slots, pivots and the shot list',['fableB','brief','astra']],
-['Build the scene','GPT-6.3 Astra integrates geometry, materials, light and motion',['astra','main','stage','geometry','materials','lighting','motion','qa']],
-['Call a specialist','Opus 5.5 takes the Blender rig or the Unreal map',['opus','astra','study','bench','instrument','finishes','turning','bridge','ugallery','materialize','interchange']],
+['Open real details','Choose film studies and inspect photographs and footage online',['scout','atlasindex','guide','builder','observe']],
+['Hand research to Astra','Opus 5.6 maps physics and, for people, costume and pose',['phys','costume','evidence','decisions','astra']],
+['Build the scene','Astra owns every visible model, material, light and movement',['astra','main','stage','geometry','materials','lighting','motion','qa']],
+['Call a specialist','Opus 5.6 handles rigs, imports and technical tools',['opus','astra','study','bench','instrument','finishes','turning','bridge','ugallery','materialize','interchange']],
 ['Render three passes','npm run render -- work/tide-dial --out ../tide-dial-proof',['capture','main','cbrowser','cframe','copts','cverify']],
-['Review blind','Fable 5.2 reads frames by timecode and sends notes back',['capture','fableR','astra']],
+['Check one revision','Independent form, world and motion reviews',['reviewdoc','form','world','motioneye','report']],
+['Review blind','Fable 5.2 returns a verdict and retests by timecode',['capture','fableR','astra']],
 ['Run the checks','npm test · npm run check · npm run test:browser',['tests','check','smoke','smokem','cassets','clinks','qa','qamd']],
 ['Approve','You get a game, a GLB, a loop or a cinematic',['fableR','you','landing']],
 ];
 const st=document.getElementById('steps');
-st.innerHTML=S.map(([t,s],i)=>`<li data-i="${i}" tabindex="0"><div><b>${esc(t)}</b><small>${esc(s)}</small></div></li>`).join('');
-st.addEventListener('mouseover',e=>{const li=e.target.closest('li');if(!li)return;st.querySelectorAll('li').forEach(x=>x.classList.toggle('on',x===li));const ids=S[li.dataset.i][2];light(ids);show(ids[0]==='you'&&ids.length>3?'brief':ids[0])});
+st.innerHTML=S.map(([t,s],i)=>`<li data-i="${i}" tabindex="0" role="button"><div><b>${esc(t)}</b><small>${esc(s)}</small></div></li>`).join('');
+st.addEventListener('mouseover',e=>{const li=e.target.closest('li');if(!li||pinned)return;st.querySelectorAll('li').forEach(x=>x.classList.toggle('on',x===li));const ids=S[li.dataset.i][2];light(ids);show(ids[0]==='you'&&ids.length>3?'brief':ids[0])});
+st.addEventListener('click',e=>{const li=e.target.closest('li');if(li)pin(S[li.dataset.i][2][0])});
+st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}});
 st.addEventListener('focusin',e=>{const li=e.target.closest('li');if(li)li.dispatchEvent(new MouseEvent('mouseover',{bubbles:true}))});
 st.addEventListener('mouseleave',()=>{st.querySelectorAll('li').forEach(x=>x.classList.remove('on'));leave()});
 
 // prompts tab
 let ph='';
-for(const g of ['ag','dir','tpl','stu','eng','rev','fnd']){
+for(const g of ['ag','dir','res','tpl','stu','eng','eyes','rev','fnd']){
   const ns=Object.values(nodes).filter(n=>n.g===g);
   ph+=`<div class="pgrp">${esc(G[g].name.toUpperCase())}</div>`+ns.map(n=>`<article class="pc" style="--c:${g==='ag'?'var(--acc)':col(g)}"><header><h4>${lg(n.id)}${esc(n.label)}</h4><button data-id="${n.id}">Copy</button></header><p>${esc(n.path)}</p><pre>${esc(n.prompt)}</pre></article>`).join('');
 }

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Shot library · Astra 3D Studio</title>
+  <meta name="description" content="Compare early renders, inspect ship and boat geometry, and trace the material and motion decisions behind 15 shots.">
+  <link rel="icon" href="../studio/mark.svg">
+  <link rel="stylesheet" href="../studio/style.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="mast wrap">
+    <a href="../" class="brand"><img src="../studio/mark.svg" width="34" height="34" alt="">Astra 3D Studio</a>
+    <nav aria-label="Studio">
+      <a href="#index">All studies</a>
+      <a href="../studio/atlas/compare.html">Before &amp; after</a>
+      <a href="../map/">Team map</a>
+      <a href="../studio/atlas/Astra-Field-Guide.pdf" download>Field guide ↓</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section id="reader" aria-labelledby="title">
+      <div class="pagination">
+        <div class="eyebrow"><span class="token" id="count"></span><span id="shot"></span></div>
+        <div>
+          <button id="previous" aria-label="Previous study">←</button>
+          <button id="next" aria-label="Next study">→</button>
+        </div>
+      </div>
+      <div class="reader-grid">
+        <div class="media">
+          <div id="screen"></div>
+          <div id="strip" role="group" aria-label="Views"></div>
+          <p id="difference"></p>
+          <div class="resources" id="extras"></div>
+        </div>
+        <article>
+          <h1 id="title" aria-live="polite" tabindex="-1">Shot library</h1>
+          <h2>What to look for</h2>
+          <p id="look"></p>
+          <h2>How to build it</h2>
+          <p id="build"></p>
+          <div class="test"><h2>Check your shot</h2><p id="check"></p></div>
+          <details id="notes">
+            <summary>Real references &amp; sample code</summary>
+            <p id="query"></p>
+            <ul id="links"></ul>
+            <a href="https://github.com/0xCodez/astra-3d-studio/blob/main/studio/atlas/SOURCING.md">How to document a reference ↗</a>
+          </details>
+        </article>
+      </div>
+      <noscript>Open the <a href="https://github.com/0xCodez/astra-3d-studio/tree/main/studio/atlas">illustrated catalogue</a> or the <a href="../studio/atlas/Astra-Field-Guide.pdf">PDF</a> to read the studies without JavaScript.</noscript>
+    </section>
+    <section id="index" aria-labelledby="index-label">
+      <div class="index-head">
+        <h2 id="index-label">All 15 studies</h2>
+        <input type="search" id="search" maxlength="240" aria-label="Find a study" placeholder="Try water, snow, paint or a boat">
+      </div>
+      <div id="results"></div>
+      <p id="empty" role="status" hidden>No close match. Try a single material or clear the search.</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="../">← Back to studio</a>
+    <a href="../llms.txt" download>Text for a chat ↓</a>
+    <a href="https://github.com/0xCodez/astra-3d-studio/blob/main/studio/atlas/CREDITS.md">Credits &amp; limitations ↗</a>
+  </footer>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

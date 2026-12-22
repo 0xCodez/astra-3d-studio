@@ -1,0 +1,806 @@
+{
+  "schema": 1,
+  "language": "en",
+  "chapters": [
+    {
+      "id": "lagoon",
+      "title": "Read depth through colour",
+      "work": "Skyfleet",
+      "shot": "Aureole  /  02.0 s",
+      "assets": [
+        "frames/aureole.jpg",
+        "frames/aureole-early.jpg",
+        "frames/aureole-trial.jpg"
+      ],
+      "compare": "The early white hull and the far cliffs nearly share a value. In the final shot a dark notch under the trees separates both from the water.",
+      "observe": "Follow the pale spit out to the drop. Clouds, the ringed planet and the hull all sit above that one coastline.",
+      "build": "Block the shoal, shelf and channel as different depths. Keep the sand edge narrow. Let the reef break the swell into short arcs and the canopy interrupt the cliff edge.",
+      "reject": "Rework the shot if, at phone size, the surf is a solid white outline or the islets merge into the paint.",
+      "search": "Palau Rock Islands aerial reef edge / breaking swell over a sandbar",
+      "terms": [
+        "lagoon",
+        "archipelago",
+        "tropical",
+        "sea",
+        "reef",
+        "beach",
+        "coast",
+        "shore",
+        "water",
+        "island",
+        "jungle",
+        "aerial",
+        "turquoise",
+        "karst",
+        "arch",
+        "atoll"
+      ],
+      "references": [
+        {
+          "label": "Rock Islands, Luka Peternel",
+          "url": "https://commons.wikimedia.org/wiki/File%3ARock-Islands-Palau-1-2016-aerial-view-Luka-Peternel.jpg"
+        },
+        {
+          "label": "Vieques from the air",
+          "url": "https://commons.wikimedia.org/wiki/File%3APuerto_Rico_-_Drone_Vieques_-_Caribbean_Island_Off_the_Shore_of_Puerto_Rico.webm"
+        }
+      ],
+      "code": [
+        {
+          "file": "lab/surfaces.py",
+          "function": "sea"
+        }
+      ]
+    },
+    {
+      "id": "hull",
+      "title": "Cut a silhouette that carries weight",
+      "work": "Skyfleet",
+      "shot": "Atlas  /  30.0 s",
+      "assets": [
+        "frames/atlas.jpg",
+        "frames/atlas-early.jpg",
+        "frames/atlas-model.jpg",
+        "models/atlas.glb"
+      ],
+      "compare": "The early dome sits on a single soft tube. Removing the livery leaves few clues about the job of the vehicle. A recessed bridge and tool pods now break the outline.",
+      "observe": "Find the chisel bow, the stepped waist and the daylight between pod and shoulder. The windscreen follows the deck angle. A frame and a seal give the glass thickness.",
+      "build": "Draw three different sections before cutting panels. Fit the crew and sightline first. Join the outboard masses with visible load paths and leave room for a hard shadow underneath.",
+      "reject": "Mask the hull to black at 180 px wide. If the bow, waist and pods collapse into one oval, reopen the geometry before weathering.",
+      "search": "faceted aircraft canopy gasket / nacelle inlet lip and support pylon",
+      "terms": [
+        "atlas",
+        "spaceship",
+        "ship",
+        "spacecraft",
+        "hull",
+        "jet",
+        "plane",
+        "shuttle",
+        "airplane",
+        "starship",
+        "model",
+        "silhouette",
+        "glass",
+        "canopy",
+        "cockpit",
+        "fighter",
+        "mech"
+      ],
+      "references": [
+        {
+          "label": "Fighting Falcon windscreen",
+          "url": "https://commons.wikimedia.org/wiki/File%3ACanopy_of_F-16_Fighting_Falcon.jpg"
+        },
+        {
+          "label": "Fan and nacelle",
+          "url": "https://unsplash.com/photos/close-up-of-a-large-aircraft-jet-engine-XCmFdJ8KJc0"
+        }
+      ],
+      "code": [
+        {
+          "file": "lab/inspect_models.py",
+          "function": "build"
+        }
+      ]
+    },
+    {
+      "id": "carrier",
+      "title": "Show the size of a carrier",
+      "work": "Skyfleet",
+      "shot": "Meridian  /  06.0 s",
+      "assets": [
+        "frames/meridian.jpg",
+        "frames/meridian-early.jpg",
+        "frames/juniper.jpg"
+      ],
+      "compare": "A large red plate needs something whose size we know. On Meridian the rail, pipe flange and deck module let the viewer estimate a storey. Juniper adds a second reference at the hangar.",
+      "observe": "Read the bridge, working deck and undercarriage as three distinct volumes. The four escorts have different tasks and silhouettes. In the forest the lower two can disappear.",
+      "build": "Group large returns into a few bundles. Leave a strip of quiet paint. Suspend a bright narrow handrail above a dark machinery trench, then check its cast shadow.",
+      "reject": "At 360 px, count the escorts against both sky and terrain. If any disappear, change value or station. Keep a clear gap at the largest joint.",
+      "search": "icebreaker bridge rail human scale / chemical tanker manifold pipe return",
+      "terms": [
+        "meridian",
+        "juniper",
+        "industrial",
+        "carrier",
+        "barge",
+        "freighter",
+        "scale",
+        "giant",
+        "mass",
+        "escort",
+        "station",
+        "pipes",
+        "dock",
+        "tanker"
+      ],
+      "references": [
+        {
+          "label": "Polar Star in pack ice",
+          "url": "https://www.dvidshub.net/image/7029538/polar-star-transits-toward-antarctica"
+        },
+        {
+          "label": "the deep freeze passage",
+          "url": "https://www.dvidshub.net/image/7574150/coast-guard-cutter-polar-star-transits-through-ice-during-operation-deep-freeze-2023"
+        },
+        {
+          "label": "Chassiron",
+          "url": "https://commons.wikimedia.org/wiki/File%3AChassiron_pipes.jpg"
+        },
+        {
+          "label": "Bro Elizabeth",
+          "url": "https://commons.wikimedia.org/wiki/File%3ADeck_of_Bro_Elizabeth.jpg"
+        }
+      ],
+      "code": []
+    },
+    {
+      "id": "canyon",
+      "title": "Break the staircase",
+      "work": "Skyfleet",
+      "shot": "Ochre  /  06.0 s",
+      "assets": [
+        "frames/meridian.jpg",
+        "frames/meridian-trial.jpg"
+      ],
+      "compare": "The same heavy freighter crosses two different cliffs. In the trial, horizontal ledges run straight through every bend. The final wall breaks into buttresses, gullies and sloping fans.",
+      "observe": "Trace a path from a high cut toward the valley floor. Look for a narrow cap, a hard face, a softer apron and a road that stays small beside both.",
+      "build": "Shape the wall and the debris foot separately. Subtract a broad local slope from a height window. Use the residual to cut connected channels. Break bedding at faults and run varnish down from ledges.",
+      "reject": "Hide colour. If the wall becomes stacked boxes or every channel stops at a band, move vertices. Keep the ground beneath the camera continuous.",
+      "search": "Canyonlands aerial talus aprons / desert varnish below sandstone joints",
+      "terms": [
+        "meridian",
+        "ochre",
+        "cliff",
+        "wall",
+        "sediment",
+        "canyons",
+        "canyon",
+        "desert",
+        "mesa",
+        "terrain",
+        "elevation",
+        "gully",
+        "rock",
+        "sandstone",
+        "mountain",
+        "drainage",
+        "erosion",
+        "grand"
+      ],
+      "references": [
+        {
+          "label": "Canyonlands from the air",
+          "url": "https://www.moabadventurecenter.com/tours/arches-and-canyonlands-air-tours"
+        },
+        {
+          "label": "Terrain Tiles and credits",
+          "url": "https://registry.opendata.aws/terrain-tiles/",
+          "use": "companion study"
+        }
+      ],
+      "code": [
+        {
+          "file": "lab/relief.py",
+          "function": "drainage"
+        },
+        {
+          "file": "lab/relief.py",
+          "function": "sample"
+        }
+      ]
+    },
+    {
+      "id": "ice",
+      "title": "Expose the ribs of a mountain",
+      "work": "Skyfleet",
+      "shot": "Kestrel  /  14.0 s",
+      "assets": [
+        "frames/kestrel.jpg",
+        "frames/kestrel-trial.jpg",
+        "frames/kestrel-early.jpg"
+      ],
+      "compare": "The trial shows regular stripes on the slopes and a grid on the glacier. Between the bright snowfields of the later image, exposed ribs change direction and width.",
+      "observe": "Compare snow caught on a shelf with rock left bare on a steep face. Blue crevasse walls carry depth. Short airborne streaks are still too similar in the final shot.",
+      "build": "Build a drainage network before adding snow. Combine slope and shelter, taper fissures and branch only some of them. Render separate depths of windblown crystals in front of a dark object.",
+      "reject": "Sweep the camera. Reject contour stripes, repeated pillow blocks and flakes that cross the whole scene at the same apparent speed.",
+      "search": "glacier flow between mountain peaks aerial / spindrift across a ridge in backlight",
+      "terms": [
+        "ice",
+        "frozen",
+        "snow",
+        "snowy",
+        "mountain",
+        "glacier",
+        "peak",
+        "ridge",
+        "alpine",
+        "geology",
+        "rock",
+        "cliff",
+        "snowstorm",
+        "sastrugi"
+      ],
+      "references": [
+        {
+          "label": "Malaspina Glacier, NPS",
+          "url": "https://www.nps.gov/articles/000/malaspina-ice-flow.htm"
+        },
+        {
+          "label": "Glacier flows between mountain peaks",
+          "url": "https://commons.wikimedia.org/wiki/File%3AGlacier_Flows_Between_Mountain_Peaks.JPG"
+        },
+        {
+          "label": "Snowfall",
+          "url": "https://commons.wikimedia.org/wiki/File%3ASnowfall.webm"
+        }
+      ],
+      "code": [
+        {
+          "file": "lab/relief.py",
+          "function": "crop"
+        },
+        {
+          "file": "lab/relief.py",
+          "function": "drainage"
+        }
+      ]
+    },
+    {
+      "id": "surf",
+      "title": "Let a wave arrive before it breaks",
+      "work": "Skyfleet",
+      "shot": "Petrel  /  34.0 s",
+      "assets": [
+        "frames/petrel.jpg",
+        "frames/petrel-early.jpg",
+        "frames/petrel-trial.jpg",
+        "clips/breaker.mp4"
+      ],
+      "compare": "The trial isolates the new tow craft. Compare the leading edges of the swells, the dark wet waterline and the small isolated impacts in the foreground.",
+      "observe": "In the clip, watch a single low rock at screen right. Thin foam hangs back after a splash. The far sea keeps a direction while the near surface carries smaller glints.",
+      "build": "Use travelling swell, short wind waves and finer surface normals. Drive spray from the incoming crest at each rock. Add a second local disturbance under the vehicle and let foam drain into filaments.",
+      "reject": "Pause before, at and after impact. Reject spray that fires in unison, a white outline stuck to every stone or a wake floating ahead of its source.",
+      "search": "Kalaloch Beach surf sequence / aerated water on a dark rock ledge / helicopter wash at sea",
+      "terms": [
+        "ocean",
+        "sea",
+        "water",
+        "swell",
+        "wave",
+        "coast",
+        "spray",
+        "whitecap",
+        "foam",
+        "surf",
+        "wake",
+        "storm",
+        "wet",
+        "lake",
+        "beach",
+        "seafoam",
+        "basalt",
+        "tide"
+      ],
+      "references": [
+        {
+          "label": "Kalaloch Beach surf",
+          "url": "https://commons.wikimedia.org/wiki/File%3AWaves_crashing_on_rocks_off_Beach_4%2C_Kalaloch_Beach%2C_Washington_01.webm"
+        },
+        {
+          "label": "Army rescue exercise over open water",
+          "url": "https://commons.wikimedia.org/wiki/File%3ARotor_wash_150824-A-PD204-625.jpg"
+        }
+      ],
+      "code": [
+        {
+          "file": "lab/surfaces.py",
+          "function": "sea"
+        },
+        {
+          "file": "lab/surfaces.py",
+          "function": "ripple"
+        }
+      ]
+    },
+    {
+      "id": "skiff",
+      "title": "Start with the loaded waterline",
+      "work": "Jade Passage",
+      "shot": "River skiff  /  f112",
+      "assets": [
+        "frames/skiff.jpg",
+        "frames/skiff-model.jpg",
+        "frames/passage.jpg",
+        "models/skiff.glb"
+      ],
+      "compare": "Compare the open teaching model with the loaded boat in the gorge. The rising stem and fuller stern have different sections. A rope crosses several planks without following their seams.",
+      "observe": "Follow a board from the stern to its return. The grain bends with the plank. Fasteners darken a small area and leave short runs below the heads.",
+      "build": "Share one section function between shell and frames. Use six overlapping strakes, interior ribs and transverse seats. Store timber coordinates before bending. Tint a short stain below each nail and reset it at the next board.",
+      "reject": "Check the sheer in profile and the inside from above. Reject a rounded bathtub section, grain that crosses joints or ropes without contact.",
+      "search": "lapstrake skiff hull frames / weathered timber boat fasteners / painter rope belay",
+      "terms": [
+        "skiff",
+        "boat",
+        "sampan",
+        "timber",
+        "wooden",
+        "waterline",
+        "planks",
+        "wood",
+        "board",
+        "plank",
+        "rope",
+        "strake",
+        "dinghy",
+        "sailboat",
+        "canoe",
+        "hull",
+        "ship",
+        "jade",
+        "loaded",
+        "rowing",
+        "rowboat"
+      ],
+      "references": [
+        {
+          "label": "Old rowing boat, timber framing",
+          "url": "https://commons.wikimedia.org/wiki/File:Old_rowing_boat.jpg",
+          "use": "companion study"
+        }
+      ],
+      "code": [
+        {
+          "file": "lab/surfaces.py",
+          "function": "skiff"
+        },
+        {
+          "file": "lab/surfaces.py",
+          "function": "fastener"
+        }
+      ]
+    },
+    {
+      "id": "stroke",
+      "title": "Keep the wake in the river",
+      "work": "Jade Passage",
+      "shot": "Paddle  /  f096–167",
+      "assets": [
+        "frames/skiff.jpg",
+        "frames/paddle.jpg",
+        "frames/wake.jpg",
+        "clips/blade.mp4"
+      ],
+      "compare": "At f112 the paddle crosses the water. At f156 the blade clears it. In the later wide, the stern wake still tells us where the boat has been.",
+      "observe": "Trace the hands, the shaft, its intersection with the surface and the short bright break at entry. The shoulder and the hull respond on different clocks.",
+      "build": "Transform each blade contact to world space and store position, time and strength. Add impulses through the pull and at release. Sample the old impulses after the boat has moved. Time the water sound from the same events.",
+      "reject": "Scrub backwards through the stroke. Reject a ring glued to the hull, a detached hand or a splash that precedes contact. Check the clip at speed with and without audio.",
+      "search": "single blade paddle side view entry recovery / rowboat wake underwater oar exit",
+      "terms": [
+        "skiff",
+        "boat",
+        "paddle",
+        "oar",
+        "river",
+        "wake",
+        "contact",
+        "rowboat",
+        "physics",
+        "rowing",
+        "row",
+        "ripples",
+        "paddling"
+      ],
+      "references": [
+        {
+          "label": "ICF coaching manual, figure 41, p. 37",
+          "url": "https://www.canoeracing.org.nz/wp-content/uploads/2019/11/ICF-Canoe-Sprint-Coaching-Manual.pdf#page=50",
+          "use": "companion study"
+        }
+      ],
+      "code": [
+        {
+          "file": "lab/surfaces.py",
+          "function": "ripple"
+        },
+        {
+          "file": "lab/surfaces.py",
+          "function": "skiff"
+        }
+      ]
+    },
+    {
+      "id": "paint",
+      "title": "Put the wear where the work happens",
+      "work": "Skyfleet",
+      "shot": "Solace  /  10.0 s",
+      "assets": [
+        "frames/enamel.jpg",
+        "frames/solace-early.jpg",
+        "frames/solace.jpg"
+      ],
+      "compare": "Compare the early rounded cockpit with the visor and repaired shoulder. One pale patch, a stitched split and a few fresh panels tell different parts of the repair history.",
+      "observe": "The lip of the visor is worn. The middle of the roof stays quiet. Dark rubber surrounds the glass. A few seams collect dirt on the lower side.",
+      "build": "Bake distance to exposed panel edges. Vary abrasion by exposure and use a separate field for broad wear. Reveal primer, then dull metal. Couple the colour change to roughness and a shallow height step.",
+      "reject": "Move a grazing highlight across the repair. Reject evenly outlined panels, identical dirt on every craft or scratches that swim in screen space.",
+      "search": "aircraft repainting rivets and primer / flaking paint macro / exhaust discolouration",
+      "terms": [
+        "material",
+        "paint",
+        "enamel",
+        "seam",
+        "rivet",
+        "weathering",
+        "wear",
+        "chip",
+        "roughness",
+        "aluminium",
+        "rust",
+        "patina",
+        "detail",
+        "metal",
+        "repair",
+        "surface",
+        "shader",
+        "glass",
+        "aircraft",
+        "texture"
+      ],
+      "references": [
+        {
+          "label": "aircraft during museum refinishing",
+          "url": "https://commons.wikimedia.org/wiki/File%3AAerospace_Museum_aircraft_repainting_150430-F-EI321-030.jpg"
+        },
+        {
+          "label": "yellow deck around an exhaust",
+          "url": "https://commons.wikimedia.org/wiki/File%3AExhaust_-_Flickr_-_Dirk_Duckhorn.jpg"
+        },
+        {
+          "label": "macro photograph of failing paint on steel",
+          "url": "https://commons.wikimedia.org/wiki/File%3AFlaking_paint_on_rusting_metal.jpg"
+        }
+      ],
+      "code": [
+        {
+          "file": "lab/surfaces.py",
+          "function": "paint"
+        }
+      ]
+    },
+    {
+      "id": "field",
+      "title": "Move a gust through anchored grass",
+      "work": "Skyfleet",
+      "shot": "Solace  /  10.0 s",
+      "assets": [
+        "frames/solace.jpg",
+        "frames/solace-trial.jpg",
+        "frames/field.jpg",
+        "clips/thrust.mp4"
+      ],
+      "compare": "The aerial pass needs moving areas of light. The ground-level field in Twenty Worlds needs visible stems and dark centres. Blade width depends on the camera distance.",
+      "observe": "Trace the shadow across the field. Separate it from the pale sweep of wind. Bare soil and dark clumps break the flowers into colonies. Thin plants merge into a distant sward.",
+      "build": "Plant roots once in world space. Bend the stem in two constant-length links. Send a fast gust front through groups and let it relax slowly. Project each duct onto the ground and blend its local push with the same wind.",
+      "reject": "Track one root and the horizon. Reject a sliding carpet, simultaneous swaying or a hard line where the foreground blades stop. Inspect a moving crop for flicker.",
+      "search": "windblown grass waves close side view / poppies hillside scrub / downwash meadow dust",
+      "terms": [
+        "field",
+        "meadow",
+        "wind",
+        "rain",
+        "gust",
+        "grass",
+        "prairie",
+        "pollen",
+        "bloom",
+        "flower",
+        "poppy",
+        "plants",
+        "pasture",
+        "hill",
+        "forest",
+        "foliage",
+        "vegetation",
+        "green"
+      ],
+      "references": [
+        {
+          "label": "Windblown grasses",
+          "url": "https://commons.wikimedia.org/wiki/File%3AWindblown_grasses.webm"
+        },
+        {
+          "label": "Antelope Valley poppies",
+          "url": "https://commons.wikimedia.org/wiki/File%3AAntelopeValleyPoppyReserve_2008_05_04_a.jpg"
+        },
+        {
+          "label": "Hills in bloom",
+          "url": "https://commons.wikimedia.org/wiki/File%3ASuperbloom_%2840469617883%29.jpg"
+        }
+      ],
+      "code": [
+        {
+          "file": "lab/surfaces.py",
+          "function": "grass"
+        }
+      ]
+    },
+    {
+      "id": "thrust",
+      "title": "Make the engine work at a glance",
+      "work": "Skyfleet",
+      "shot": "Solace  /  08.5–11.5 s",
+      "assets": [
+        "frames/solace.jpg",
+        "frames/solace-trial.jpg",
+        "frames/juniper.jpg",
+        "clips/thrust.mp4"
+      ],
+      "compare": "Compare the dark trial ducts with the moving shot. Watch the near rotor, the fixed rim and the small rear jets as separate parts. Juniper is a caution here. Its orange exhaust still reads as a solid shape.",
+      "observe": "In the clip the rim stays comparatively sharp while the inner fan softens and the tail brightens. The nearby grass and the sound give the engine something to push against.",
+      "build": "Use one power curve. Integrate it for shaft rotation. Offset fan inertia, jet length, a hot centre fading towards the edges, the ground response and the pitch of the engine. Keep the intake dark behind the lip.",
+      "reject": "Compare low and high power at normal speed. Reject a backwards fan, a solid luminous cone or a change of pitch that precedes the action without a reason.",
+      "search": "GE90 rotor blades rim reflections / takeoff jet airflow / hover downwash pavement",
+      "terms": [
+        "jet",
+        "turbine",
+        "engine",
+        "glow",
+        "fan",
+        "nozzle",
+        "exhaust",
+        "flame",
+        "wash",
+        "thrust",
+        "propeller",
+        "rotation",
+        "rotor",
+        "sound",
+        "spool",
+        "throttle",
+        "heat",
+        "motor",
+        "animation"
+      ],
+      "references": [
+        {
+          "label": "GE90 fan",
+          "url": "https://commons.wikimedia.org/wiki/File:GE90_blades_dsc04669.jpg"
+        },
+        {
+          "label": "turbofan intake",
+          "url": "https://commons.wikimedia.org/wiki/File%3ATurbofan_jet_engine.jpg"
+        },
+        {
+          "label": "Airflow during takeoff",
+          "url": "https://commons.wikimedia.org/wiki/File%3A20140308-Jet_engine_airflow_during_take-off.jpg"
+        },
+        {
+          "label": "Hover over the apron",
+          "url": "https://commons.wikimedia.org/wiki/File%3AF-35B_Lightning_of_VMFAT-501_hovers_over_Eglin_AFB_2013.jpg"
+        }
+      ],
+      "code": [
+        {
+          "file": "lab/surfaces.py",
+          "function": "engine"
+        },
+        {
+          "file": "lab/surfaces.py",
+          "function": "grass"
+        }
+      ]
+    },
+    {
+      "id": "sail",
+      "title": "Keep the anchor still",
+      "work": "Skyfleet",
+      "shot": "Halcyon  /  22.0 s",
+      "assets": [
+        "frames/halcyon.jpg",
+        "frames/nocturne.jpg"
+      ],
+      "compare": "Halcyon has a bright cloth edge held between hard ribs. Nocturne has a rigid edge above drifting spray. The two shots separate tension, stiffness and air.",
+      "observe": "Follow a rib to the root rosette. The cloth arches between ribs and thins toward the scalloped hem. In the distance a few horizontal mist bands remain too straight.",
+      "build": "Define the attachments once. Drive both cloth skins, the free hem, stays and lights from the same changing surface. Give the free edge a smaller, faster oscillation. Layer the sky by distance and optical depth.",
+      "reject": "Hold the root in a crop and flip between loaded and slack poses. Reject moving fasteners, detached trim and identical motion in the near and distant air.",
+      "search": "spinnaker underside tension lines / reinforced sail fibre / cloud deck from aircraft",
+      "terms": [
+        "cloth",
+        "fabric",
+        "linen",
+        "wind",
+        "rig",
+        "sail",
+        "sailship",
+        "rope",
+        "tension",
+        "cloud",
+        "fog",
+        "mist",
+        "vapor",
+        "wing",
+        "flex",
+        "silk"
+      ],
+      "references": [
+        {
+          "label": "Blue spinnaker in Brittany",
+          "url": "https://commons.wikimedia.org/wiki/File%3ASail_in_the_wind_-_Flickr_-_Gael_Varoquaux.jpg"
+        },
+        {
+          "label": "Under the spinnaker",
+          "url": "https://commons.wikimedia.org/wiki/File%3AUnder_the_Spinnaker._%2816507751182%29.jpg"
+        },
+        {
+          "label": "Over the clouds",
+          "url": "https://commons.wikimedia.org/wiki/File%3AOver_the_clouds_%2800002%29.webm"
+        }
+      ],
+      "code": []
+    },
+    {
+      "id": "lava",
+      "title": "Keep the heat inside the flow",
+      "work": "Skyfleet",
+      "shot": "Lance  /  38.0 s",
+      "assets": [
+        "frames/lance.jpg",
+        "frames/lance-early.jpg"
+      ],
+      "compare": "The trial reads as a pink streak against a pale slope. In the final scene, broken crust splits the hot channel and the aircraft keeps a pale leading edge against dark rock.",
+      "observe": "Follow the brightest seam around a cooling raft. The source is small. Sparks climb out of it, then separate from the column. The smoke and the crust have different values.",
+      "build": "Build banks and carry the dark plates downstream. Stretch cracks with local speed. Couple emissive material, local bounce and cooling particles to the same vent timing. Preserve detail through the display transform.",
+      "reject": "Check the brightest vent and the darkest face together. Reject a clipped pink centre, identical floating discs and sparks with no arc or cooling.",
+      "search": "Kilauea fissure lava crust flow slow close view / cooling spatter",
+      "terms": [
+        "lava",
+        "caldera",
+        "fire",
+        "ember",
+        "volcano",
+        "sparks",
+        "ash",
+        "smoke",
+        "eruption",
+        "heat",
+        "light",
+        "flow",
+        "basalt",
+        "cinder"
+      ],
+      "references": [
+        {
+          "label": "Kīlauea fissure 20, USGS",
+          "url": "https://commons.wikimedia.org/wiki/File%3ASpattering_and_lava_flow_at_fissure_20_in_K%C4%ABlauea_Volcano%27s_Lower_East_Rift_Z....webm"
+        },
+        {
+          "label": "Lava channel from the air",
+          "url": "https://unsplash.com/photos/an-aerial-view-of-a-lava-flow-in-the-ocean-sOZ4AEwmq6E"
+        }
+      ],
+      "code": []
+    },
+    {
+      "id": "wardrobe",
+      "title": "Dress the same body for different ground",
+      "work": "Twenty Worlds",
+      "shot": "Tide Gauge  /  Long Winter",
+      "assets": [
+        "frames/tide.jpg",
+        "frames/winter.jpg",
+        "frames/port.jpg"
+      ],
+      "compare": "Follow the traveller between wet sand, snow and the quay. The red scarf ties the silhouettes together. The hood, quilted hem and pack change the mass at each location.",
+      "observe": "Look at the ankle, shoulder and waist. The wet reflection touches the boot. The coat takes up room around the legs. A shoulder strap pulls across the outer layer.",
+      "build": "Fit the body and support foot before dressing it. Mark closures, belt, shoulder seams and loose ends. Pose the elbow and knee first. Resolve hem clearance and share one wind direction across scarf, coat and environment.",
+      "reject": "At 360 px identify the job and load without a face. Then test heel strike, weight transfer and release in motion. A still alone cannot clear sliding feet or cloth intersections.",
+      "search": "walking in heavy oilskins profile / wet boot planted heel / winter pack tension over jacket",
+      "terms": [
+        "character",
+        "human",
+        "people",
+        "person",
+        "clothing",
+        "wardrobe",
+        "costume",
+        "face",
+        "hand",
+        "gait",
+        "coat",
+        "cloth",
+        "textile",
+        "style",
+        "walk",
+        "steps",
+        "body",
+        "anatomy",
+        "shoe",
+        "fabric",
+        "jacket",
+        "limb",
+        "crowd",
+        "pose"
+      ],
+      "references": [
+        {
+          "label": "Captain Teschner, 1901",
+          "url": "https://commons.wikimedia.org/wiki/File:Capt_Alex_Teschner_beside_the_wheel_of_the_three-masted_German_bark_PERA,_Port_Blakely,_Washington,_1901_(HESTER_182).jpeg",
+          "use": "companion study"
+        },
+        {
+          "label": "Water beads on waxed canvas",
+          "url": "https://commons.wikimedia.org/wiki/File:Martexin_Waxed_Canvas_Water_Resistance.jpg",
+          "use": "companion study"
+        }
+      ],
+      "code": []
+    },
+    {
+      "id": "scale",
+      "title": "Make distance measurable",
+      "work": "Twenty Worlds",
+      "shot": "Dragon Pass  /  Dry Dock",
+      "assets": [
+        "frames/scale.jpg",
+        "frames/port.jpg",
+        "frames/field.jpg"
+      ],
+      "compare": "The walker, flower heads and path establish the scale of the skeleton. In the dock the same role passes to a handrail, a group of people and the distant hangar.",
+      "observe": "Choose three objects whose sizes are familiar. Follow a near overlap, a gap in the middle distance and a far silhouette. Check that foreground detail gives way to broader masses.",
+      "build": "Build the near occluder, ground contact and far landmark in metres. Compare their motion across the entire camera move. Vary atmosphere with distance and preserve a clean patch behind the outline.",
+      "reject": "Shrink the frame. If the target merges into the crowd, change the overlap. If all three layers travel together, check distance and camera translation.",
+      "search": "human scale against shipyard cranes / ground-level mountain trail foreground occlusion",
+      "terms": [
+        "city",
+        "camera",
+        "scale",
+        "character",
+        "world",
+        "composition",
+        "parallax",
+        "perspective",
+        "port",
+        "people",
+        "landscape",
+        "detail",
+        "environment",
+        "scene",
+        "village",
+        "architecture",
+        "forest",
+        "crowd",
+        "castle",
+        "tower"
+      ],
+      "references": [
+        {
+          "label": "Polar Star and its railings",
+          "url": "https://www.dvidshub.net/image/3102491/uscgc-polar-star-icebreaking-operations-off-antarctica",
+          "use": "companion study"
+        }
+      ],
+      "code": []
+    }
+  ]
+}

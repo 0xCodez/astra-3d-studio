@@ -1,0 +1,59 @@
+/* Keep film, production studies and comparison captions at the same scale. */
+button { color: inherit; background: transparent; border: 1px solid var(--line) }
+.pagination button:hover, #strip button:hover { background: #e9eef5 }
+.pagination, .pagination > div, .index-head, #strip, .resources { display: flex; align-items: center }
+.pagination, .index-head { justify-content: space-between; gap: 8px }
+.pagination { border-top: 1px solid var(--line); padding: 18px 0 }
+.pagination > div { gap: 6px }
+#count { white-space: nowrap; background: #15395e }
+.pagination button { width: 40px; height: 40px; font-size: 21px; border-radius: 50% }
+.reader-grid { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(295px, 1fr); gap: clamp(30px, 4vw, 72px); align-items: start }
+.media { position: sticky; top: 18px }
+#screen { display: grid; aspect-ratio: 16/9; overflow: hidden; background: #0d1d30; border-radius: 14px }
+#screen a, #screen img, #screen video { display: block; width: 100%; height: 100%; object-fit: contain; min-height: 0; min-width: 0 }
+#screen a { cursor: zoom-in }
+#screen a:focus-visible { outline-offset: -4px }
+#strip, .resources { flex-wrap: wrap; gap: 7px; margin-top: 15px }
+#strip button, .resources a { border-radius: 100px; padding: 10px 13px; font-size: 13px; line-height: 1.2 }
+#strip [aria-pressed=true], #strip [aria-pressed=true]:hover { background: #122c4c; border-color: #122c4c; color: #fff }
+#difference { font-size: 15px; max-width: 76ch; line-height: 1.55; color: var(--soft); margin-top: 17px }
+.resources a { background: #e8edf4; color: #12416b; text-decoration: none; font-weight: 500 }
+.resources a:hover { background: #d3e3f3 }
+#title { font-size: clamp(40px, 4vw, 61px); letter-spacing: -.046em; line-height: 1.01; text-wrap: balance; overflow-wrap: anywhere }
+article h2, #results small { font: 600 11px/1.3 var(--mono); color: #1b5689; text-transform: uppercase; letter-spacing: .075em }
+article h2 { margin: 23px 0 7px }
+article p { color: #343f46; font-size: 16px; line-height: 1.51 }
+.test { background: #e6edf5; margin-top: 22px; padding: 18px 20px; border-radius: 12px }
+.test h2 { margin-top: 0 }
+#notes { margin-top: 17px; font-size: 14px; overflow-wrap: anywhere; line-height: 1.55 }
+#notes summary { font-weight: 550; cursor: pointer; padding-block: 8px }
+#notes p, #notes ul { margin: 9px 0; font-size: 14px; color: var(--soft) }
+#notes a { color: #16538b; text-underline-offset: 3px }
+#notes ul { padding-left: 1.25em }
+#notes li { margin-block: 6px }
+#index { margin: 55px 0 70px; padding-top: 32px; border-top: 1px solid var(--line) }
+.index-head { margin-bottom: 24px; flex-wrap: wrap }
+.index-head h2 { font-size: clamp(36px, 4vw, 54px); line-height: 1.1 }
+#search { width: min(100%, 350px); background: #fff; color: var(--ink); font: inherit; padding: 11px 17px; border: 1px solid #c7c7c7; border-radius: 99px }
+#results { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 32px 20px }
+#results a { display: grid; text-decoration: none; align-content: start; gap: 8px }
+#results img { width: 100%; border-radius: 10px; aspect-ratio: 16/9; object-fit: cover; margin-bottom: 5px }
+#results [aria-current] img, #results a:hover img { outline: 2px solid #175499; outline-offset: 3px }
+#results span { font: 400 clamp(20px, 1.82vw, 26px)/1.1 var(--serif); letter-spacing: -.025em; text-wrap: pretty; overflow-wrap: anywhere }
+footer.wrap { flex-wrap: wrap; gap: 12px; padding-bottom: 28px }
+@media (max-width: 950px) {
+  .reader-grid { grid-template-columns: minmax(0, 1fr) }
+  .media { position: static }
+  #results { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  article { max-width: 68ch }
+}
+@media (max-width: 640px) {
+  #results { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 14px }
+  .pagination .eyebrow { font-size: 10px; letter-spacing: .045em }
+  .pagination button { width: 36px; height: 36px }
+  .mast nav { justify-content: flex-start; gap: 12px; row-gap: 6px }
+  #strip button, .resources a { font-size: 12px; padding: 9px 10px }
+  #search { width: 100%; margin-top: 10px }
+  #results small { font-size: 10px; letter-spacing: 0 }
+}
+@media (max-height: 760px) { .media { position: static } }
